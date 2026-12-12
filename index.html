@@ -40,19 +40,22 @@ body { background:#000; color:#fff; }
 .artistas-topo p { margin-top:10px; color:#aaa; font-size:15px; line-height:1.4; }
 .ver-todos { color:#ffd977; font-weight:800; font-size:15px; text-decoration:none; white-space:nowrap; margin-top:6px; }
 .artistas-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px; }
-.artista-card { position:relative; height:270px; border-radius:18px; overflow:hidden; background:#222; cursor:pointer; padding:3px; background:linear-gradient(45deg,#ff7a3d,#ff2e9a,#ffd977,#ff2e9a,#ff7a3d); background-size:300% 300%; animation:borda 4s linear infinite; }
-@keyframes borda { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.artista-card { position:relative; height:270px; border-radius:18px; overflow:hidden; cursor:pointer; padding:3px; background:linear-gradient(45deg,#FFD700,#FFF8DC,#B8860B,#FFDF00,#FFD700,#FFFACD); background-size:300% 300%; animation:bordaOuro 3s linear infinite; box-shadow:0 0 18px rgba(255,215,0,0.6); }
+@keyframes bordaOuro { 0%{background-position:0% 50%; box-shadow:0 0 10px rgba(255,215,0,0.4)} 50%{background-position:100% 50%; box-shadow:0 0 28px rgba(255,215,0,0.9)} 100%{background-position:0% 50%; box-shadow:0 0 10px rgba(255,215,0,0.4)} }
 .artista-card .inner { position:relative; width:100%; height:100%; border-radius:15px; overflow:hidden; }
 .artista-card img { width:100%; height:100%; object-fit:cover; display:block; }
-.artista-card .nome { position:absolute; left:0; right:0; bottom:0; padding:40px 12px 12px; background:linear-gradient(to top, rgba(0,0,0,0.95), transparent); font-size:24px; font-weight:900; line-height:1.05; }
-.artista-card .cargo { display:block; font-size:9px; font-weight:400; color:#ccc; margin-top:4px; letter-spacing:1.5px; text-transform:uppercase; }
+.artista-card .nome { position:absolute; left:0; right:0; bottom:0; padding:40px 12px 12px; background:linear-gradient(to top, rgba(0,0,0,0.95), transparent); font-size:24px; font-weight:900; line-height:1.05; background:linear-gradient(90deg,#FFD700,#fff,#FFD700,#FFF8DC,#FFD700); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; animation:nomeOuro 3s linear infinite, nomeMexer 2s ease-in-out infinite; text-shadow:none; }
+@keyframes nomeOuro { to { background-position:200% center; } }
+@keyframes nomeMexer { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
+.artista-card .cargo { display:block; font-size:9px; font-weight:700; color:#FFD700; margin-top:4px; letter-spacing:2px; text-transform:uppercase; -webkit-text-fill-color:#FFD700; animation:cargoPiscar 1.8s ease-in-out infinite; }
+@keyframes cargoPiscar { 0%,100%{ opacity:1; } 50%{ opacity:0.5; } }
 #modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:100; align-items:center; justify-content:center; flex-direction:column; padding:20px; }
 #modal.aberto { display:flex; }
-#modal img { max-width:100%; max-height:80vh; border-radius:16px; border:3px solid #ff2e9a; object-fit:contain; }
+#modal img { max-width:100%; max-height:80vh; border-radius:16px; border:3px solid #FFD700; box-shadow:0 0 30px rgba(255,215,0,0.7); object-fit:contain; }
 #modal .fechar { position:absolute; top:16px; right:20px; font-size:36px; color:#fff; font-weight:900; cursor:pointer; }
-#modal .nome-modal { margin-top:14px; font-size:22px; font-weight:900; text-align:center; }
+#modal .nome-modal { margin-top:14px; font-size:22px; font-weight:900; text-align:center; color:#FFD700; }
 #modal .cargo-modal { font-size:11px; color:#ccc; letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
-#modal .dica { margin-top:10px; font-size:12px; color:#ff2e9a; }
+#modal .dica { margin-top:10px; font-size:12px; color:#FFD700; }
 </style>
 </head>
 <body>
@@ -80,7 +83,7 @@ body { background:#000; color:#fff; }
 </section>
 <section class="artistas">
   <div class="artistas-topo">
-    <div><h2>Os nossos<br>artistas</h2><p>Talentos com identidade. Música sem fronteiras.<br><span style="color:#ff2e9a;font-weight:700;">Clica na foto para ver inteira 👆🏿</span></p></div>
+    <div><h2>Os nossos<br>artistas</h2><p>Talentos com identidade. Música sem fronteiras.<br><span style="color:#FFD700;font-weight:700;">Clica na foto para ver inteira 👆🏿</span></p></div>
     <a class="ver-todos" href="#">Ver todos ↗</a>
   </div>
   <div class="artistas-grid">
