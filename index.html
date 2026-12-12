@@ -7,20 +7,12 @@
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
 body { background:#000; color:#fff; }
-.hero { position:relative; width:100%; height:92vh; overflow:hidden; background:#000; }
-.hero img.fundo { width:100%; height:118%; object-fit:cover; object-position:center bottom; margin-top:-48px; margin-bottom:-60px; display:block; filter:brightness(1.05); }
-.hero::after { content:""; position:absolute; left:0; right:0; bottom:0; top:0; background:linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 55%, rgba(0,0,0,0.15)); pointer-events:none; }
-.topo-bar { position:absolute; top:0; left:0; right:0; display:flex; justify-content:flex-start; align-items:flex-start; padding:14px; z-index:20; }
-.logo-topo { display:flex; align-items:center; gap:10px; animation:logoFlutuar 3s ease-in-out infinite; }
-@keyframes logoFlutuar { 0%,100%{ transform:translateY(0) scale(1); } 50%{ transform:translateY(-6px) scale(1.04); } }
-.logo-topo img { width:60px; height:60px; object-fit:contain; background:#fff; border-radius:14px; padding:4px; border:2px solid #fff; box-shadow:0 0 18px #FFD700, 0 4px 15px rgba(0,0,0,0.7); animation:logoBrilho 2s ease-in-out infinite; }
-@keyframes logoBrilho { 0%,100%{ box-shadow:0 0 10px #FFD700; } 50%{ box-shadow:0 0 28px #FFD700, 0 0 40px #ff2e9a; } }
+.hero { position:relative; width:100%; height:92vh; overflow:hidden; }
+.hero img.fundo { width:100%; height:118%; object-fit:cover; object-position:center bottom; margin-top:-48px; margin-bottom:-60px; display:block; }
+.logo-topo { position:absolute; top:14px; left:14px; display:flex; align-items:center; gap:10px; z-index:10; }
+.logo-topo img { width:60px; height:60px; object-fit:contain; background:#fff; border-radius:14px; padding:4px; border:2px solid #fff; box-shadow:0 4px 15px rgba(0,0,0,0.7); }
 .logo-topo .txt { font-size:15px; font-weight:900; letter-spacing:3px; color:#fff; line-height:1.2; text-shadow:0 2px 10px #000; }
 .logo-topo .txt span { display:block; font-size:11px; letter-spacing:4px; }
-.slogan { position:absolute; left:20px; right:20px; bottom:30px; z-index:15; }
-.slogan p { margin-top:14px; font-size:16px; line-height:1.5; color:#fff; max-width:320px; text-shadow:0 2px 10px #000; font-weight:700; }
-.btn-apoio-branco { display:inline-flex; align-items:center; justify-content:center; gap:7px; margin-top:14px; background:#fff; color:#000; font-weight:900; font-size:13px; padding:9px 16px; border-radius:50px; border:none; cursor:pointer; width:auto; box-shadow:0 0 15px rgba(255,255,255,0.6); animation:apoioBranco 1.8s ease-in-out infinite; }
-@keyframes apoioBranco { 0%,100%{ transform:scale(1); box-shadow:0 0 10px rgba(255,255,255,0.5); } 50%{ transform:scale(1.04); box-shadow:0 0 20px rgba(255,255,255,0.9); } }
 .quem-somos { background:#0a0a0a; padding:32px 20px 10px; }
 .quem-somos .label { font-size:12px; letter-spacing:4px; color:#ff2e9a; font-weight:900; }
 .quem-somos h2 { font-size:38px; font-weight:900; margin:8px 0 16px; line-height:1; }
@@ -52,20 +44,8 @@ body { background:#000; color:#fff; }
 @keyframes bordaOuro { 0%{background-position:0% 50%; box-shadow:0 0 10px rgba(255,215,0,0.4)} 50%{background-position:100% 50%; box-shadow:0 0 28px rgba(255,215,0,0.9)} 100%{background-position:0% 50%; box-shadow:0 0 10px rgba(255,215,0,0.4)} }
 .artista-card .inner { position:relative; width:100%; height:100%; border-radius:15px; overflow:hidden; }
 .artista-card img { width:100%; height:100%; object-fit:cover; display:block; }
-.artista-card .nome { position:absolute; left:0; right:0; bottom:0; padding:40px 12px 12px; background:linear-gradient(to top, rgba(0,0,0,0.95), transparent); font-size:24px; font-weight:900; line-height:1.05; color:#fff; animation:nomeMexer 2s ease-in-out infinite; text-shadow:0 2px 12px rgba(0,0,0,0.9); }
-@keyframes nomeMexer { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
-.artista-card .cargo { display:block; font-size:9px; font-weight:400; color:#fff; margin-top:4px; letter-spacing:2px; text-transform:uppercase; animation:cargoPiscar 1.8s ease-in-out infinite; text-shadow:0 1px 6px rgba(0,0,0,0.9); }
-@keyframes cargoPiscar { 0%,100%{ opacity:1; } 50%{ opacity:0.6; } }
-.videos { background:#000; padding:34px 20px; }
-.videos h2 { font-size:34px; font-weight:900; line-height:1.05; }
-.videos h2 span { color:#ff2e9a; }
-.videos p { margin-top:10px; color:#aaa; font-size:15px; }
-.videos-lista { display:flex; flex-direction:column; gap:18px; margin-top:22px; }
-.video-card { background:#111; border:1px solid #222; border-radius:18px; overflow:hidden; }
-.video-card video { width:100%; display:block; background:#000; }
-.video-card .v-info { padding:14px 16px; }
-.video-card .v-info b { font-size:17px; }
-.video-card .v-info small { display:block; color:#aaa; font-size:13px; margin-top:4px; }
+.artista-card .nome { position:absolute; left:0; right:0; bottom:0; padding:40px 12px 12px; background:linear-gradient(to top, rgba(0,0,0,0.95), transparent); font-size:24px; font-weight:900; line-height:1.05; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,0.9); }
+.artista-card .cargo { display:block; font-size:9px; font-weight:400; color:#fff; margin-top:4px; letter-spacing:2px; text-transform:uppercase; }
 #modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:100; align-items:center; justify-content:center; flex-direction:column; padding:20px; }
 #modal.aberto { display:flex; }
 #modal img { max-width:100%; max-height:80vh; border-radius:16px; border:3px solid #FFD700; box-shadow:0 0 30px rgba(255,215,0,0.7); object-fit:contain; }
@@ -80,10 +60,8 @@ body { background:#000; color:#fff; }
 .rodape .logo-rodape .t span { display:block; font-size:13px; letter-spacing:5px; color:#FFD700; }
 .rodape .menu { display:flex; flex-wrap:wrap; gap:22px; margin-top:34px; }
 .rodape .menu a { color:#ddd; text-decoration:none; font-size:17px; }
-.rodape .menu a:hover { color:#FFD700; }
 .rodape .social { display:flex; flex-wrap:wrap; gap:22px; margin-top:32px; }
 .rodape .social a { color:#bbb; text-decoration:none; font-size:17px; }
-.rodape .social a:hover { color:#fff; }
 .contactos-box { margin-top:34px; background:#111; border:1px solid #222; border-radius:18px; padding:20px; }
 .contactos-box h3 { font-size:20px; font-weight:900; letter-spacing:2px; }
 .contactos-box h3 span { color:#FFD700; }
@@ -93,43 +71,20 @@ body { background:#000; color:#fff; }
 .contactos-box .email { margin-top:16px; font-size:16px; color:#fff; word-break:break-all; }
 .contactos-box .email small { display:block; font-size:12px; color:#aaa; margin-bottom:4px; letter-spacing:1px; }
 .contactos-box .email a { color:#FFD700; text-decoration:none; font-weight:700; }
-.btn-wpp { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:20px; background:#25D366; color:#fff; text-decoration:none; font-size:18px; font-weight:900; padding:16px 14px; border-radius:50px; text-align:center; animation:wppBrilho 1.6s ease-in-out infinite; box-shadow:0 0 20px rgba(37,211,102,0.7); }
-@keyframes wppBrilho { 0%,100%{ transform:scale(1); box-shadow:0 0 15px rgba(37,211,102,0.6); } 50%{ transform:scale(1.04); box-shadow:0 0 35px rgba(37,211,102,1); } }
+.btn-wpp { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:20px; background:#25D366; color:#fff; text-decoration:none; font-size:18px; font-weight:900; padding:16px 14px; border-radius:50px; text-align:center; }
 .btn-wpp small { display:block; font-size:11px; font-weight:700; opacity:0.9; }
 .btn-wpp .txt-wpp { line-height:1.2; text-align:left; }
 .rodape .linha { height:1px; background:#222; margin:34px 0 16px; }
 .rodape .copy { font-size:12px; color:#777; line-height:1.5; }
 .rodape .copy b { color:#fff; }
-.chat-box { display:none; position:fixed; bottom:88px; right:14px; left:14px; max-width:380px; margin-left:auto; background:#fff; color:#000; border-radius:18px; overflow:hidden; z-index:200; box-shadow:0 10px 40px rgba(0,0,0,0.6); }
-.chat-box.aberto { display:block; }
-.chat-topo { background:#111; color:#fff; padding:14px; display:flex; align-items:center; gap:10px; }
-.chat-topo img { width:38px; height:38px; border-radius:50%; background:#fff; object-fit:contain; padding:3px; }
-.chat-topo b { font-size:15px; }
-.chat-topo small { display:block; color:#25D366; font-size:12px; }
-.chat-topo .x { margin-left:auto; font-size:22px; cursor:pointer; }
-.chat-msgs { height:280px; overflow-y:auto; padding:12px; background:#ece5dd; display:flex; flex-direction:column; gap:8px; }
-.msg { max-width:85%; padding:9px 12px; border-radius:14px; font-size:14px; line-height:1.4; }
-.msg.bot { background:#fff; align-self:flex-start; border-bottom-left-radius:4px; }
-.msg.eu { background:#dcf8c6; align-self:flex-end; border-bottom-right-radius:4px; }
-.chat-opcoes { display:flex; flex-wrap:wrap; gap:6px; padding:8px 12px; background:#fff; }
-.chat-opcoes button { background:#eee; border:1px solid #ddd; padding:7px 10px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; }
-.chat-input { display:flex; padding:10px; gap:8px; background:#fff; border-top:1px solid #eee; }
-.chat-input input { flex:1; border:1px solid #ddd; border-radius:20px; padding:10px 12px; outline:none; font-size:14px; }
-.chat-input button { background:#25D366; color:#fff; border:none; width:44px; height:44px; border-radius:50%; font-size:18px; cursor:pointer; }
 </style>
 </head>
 <body>
 <section class="hero">
   <img class="fundo" src="Fundo.jpg" alt="Magic Music Recordz">
-  <div class="topo-bar">
-    <div class="logo-topo">
-      <img src="Logo.jpg" alt="Logo">
-      <div class="txt">MAGIC MUSIC<span>RECORDZ</span></div>
-    </div>
-  </div>
-  <div class="slogan">
-    <p>Descobre a música, as histórias e os talentos da Magic Music.</p>
-    <button class="btn-apoio-branco" onclick="abrirChat()">🎧 Apoio Gravadora</button>
+  <div class="logo-topo">
+    <img src="Logo.jpg" alt="Logo">
+    <div class="txt">MAGIC MUSIC<span>RECORDZ</span></div>
   </div>
 </section>
 <section class="quem-somos" id="sobre">
@@ -143,4 +98,70 @@ body { background:#000; color:#fff; }
   <div class="servico-bloco"><div class="servico-titulo"><div class="num">1</div><h3>Captação<small>Gravação de voz no estúdio</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600&q=80"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=600&q=80"><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&q=80"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
   <div class="servico-bloco"><div class="servico-titulo"><div class="num">2</div><h3>Produção, Mix e Master<small>Beat, mistura e masterização</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=600&q=80"><img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=600&q=80"><img src="https://images.unsplash.com/photo-1520170350707-bd0b52f945a0?w=600&q=80"><img src="https://images.unsplash.com/photo-1558584673-c834fb1ccb00?w=600&q=80"><img src="https://images.unsplash.com/photo-1619983081563-430f63602796?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
   <div class="servico-bloco"><div class="servico-titulo"><div class="num">3</div><h3>Direção Artística<small>Notas musicais, imagem e carreira</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600&q=80"><img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=600&q=80"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80"><img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
-  <div class="servico-bloco"><div class="servico-titulo"><div class="num">4</div><h3>Expansão nas Plataformas Digitais<small>Spotify, YouTube, TikTok, streaming</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80"><img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600
+  <div class="servico-bloco"><div class="servico-titulo"><div class="num">4</div><h3>Expansão nas Plataformas Digitais<small>Spotify, YouTube, TikTok, streaming</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80"><img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&q=80"><img src="https://images.unsplash.com/photo-1611944212129-29977ae1398c?w=600&q=80"><img src="https://images.unsplash.com/photo-1611162618758-2a29a995354b?w=600&q=80"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
+  <div class="servico-bloco"><div class="servico-titulo"><div class="num">5</div><h3>Organização e Identidade Visual<small>Marca, capa, estilo do artista</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=80"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80"><img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=600&q=80"><img src="https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
+  <div class="servico-bloco"><div class="servico-titulo"><div class="num">6</div><h3>Spot Publicitário e Jingle<small>Publicidade para rádio e TV</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&q=80"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600&q=80"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=600&q=80"><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&q=80"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
+</section>
+<section class="artistas" id="artistas">
+  <div class="artistas-topo">
+    <div><h2>Os nossos<br>artistas</h2><p>Talentos com identidade. Música sem fronteiras.<br><span style="color:#FFD700;font-weight:700;">Clica na foto para ver inteira 👆🏿</span></p></div>
+    <a class="ver-todos" href="#">Ver todos ↗</a>
+  </div>
+  <div class="artistas-grid">
+    <div class="artista-card" onclick="abrir('Artista1.png','Marcelo KP','Cantor')"><div class="inner"><img src="Artista1.png" alt="Marcelo KP"><div class="nome">Marcelo KP<span class="cargo">Cantor</span></div></div></div>
+    <div class="artista-card" onclick="abrir('Artista2.png','Wonder Beat In The Track','Produtor')"><div class="inner"><img src="Artista2.png" alt="Wonder Beat In The Track"><div class="nome">Wonder Beat<br>In The Track<span class="cargo">Produtor</span></div></div></div>
+    <div class="artista-card" onclick="abrir('Artista3.png','Adilson-k No Beat','Produtor')"><div class="inner"><img src="Artista3.png" alt="Adilson-k No Beat"><div class="nome">Adilson-k<br>No Beat<span class="cargo">Produtor</span></div></div></div>
+    <div class="artista-card" onclick="abrir('Artista4.png','Tony Dalas','Cantor')"><div class="inner"><img src="Artista4.png" alt="Tony Dalas"><div class="nome">Tony Dalas<span class="cargo">Cantor</span></div></div></div>
+  </div>
+</section>
+<footer class="rodape" id="contactos">
+  <div class="logo-rodape">
+    <img src="Logo.jpg" alt="Magic Music Recordz">
+    <div class="t">MAGIC MUSIC<span>RECORDZ</span></div>
+  </div>
+  <div class="menu">
+    <a href="#sobre">Sobre nós</a>
+    <a href="#artistas">Notícias</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#contactos">Contactos</a>
+  </div>
+  <div class="social">
+    <a href="https://www.instagram.com/magic_music_recordz?lqvp=NHJ0eTcwdWs4eXY3" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61597735430406" target="_blank">Facebook</a>
+    <a href="https://www.tiktok.com/@magic.music51?_r=1&_t=ZS-9CAbX6G4sM9" target="_blank">TikTok</a>
+    <a href="https://x.com/MagicMagicrecor" target="_blank">X</a>
+    <a href="https://www.youtube.com/@MagicMusicRecordz" target="_blank">YouTube</a>
+  </div>
+  <div class="contactos-box">
+    <h3>CONTACTOS <span>📞</span></h3>
+    <div class="linha-c">
+      <a href="tel:+244957923239">+244 957 923 239<small>CLICA PARA LIGAR - WHATSAPP</small></a>
+      <a href="tel:+244941464143">+244 941 464 143<small>CLICA PARA LIGAR</small></a>
+    </div>
+    <div class="email"><small>EMAIL</small><a href="mailto:magicmusicrecordz@gmail.com">magicmusicrecordz@gmail.com</a></div>
+    <a class="btn-wpp" href="https://wa.me/244957923239?text=Ol%C3%A1%20Magic%20Music%20Recordz!%20Quero%20falar%20com%20a%20produtora." target="_blank">
+      <span style="font-size:28px;">💬</span>
+      <span class="txt-wpp">Falar no WhatsApp<small>Fala agora com a produtora • Resposta rápida</small></span>
+    </a>
+  </div>
+  <div class="linha"></div>
+  <div class="copy"><b>© 2026 MAGIC MUSIC RECORDZ</b><br>Mais que música. Somos MAGIA. Luanda - Angola.</div>
+</footer>
+<div id="modal" onclick="fechar()">
+  <div class="fechar" onclick="fechar()">×</div>
+  <img id="fotoModal" src="">
+  <div class="nome-modal" id="nomeModal"></div>
+  <div class="cargo-modal" id="cargoModal"></div>
+  <div class="dica">Clica em qualquer lado para fechar</div>
+</div>
+<script>
+function abrir(foto,nome,cargo){
+  document.getElementById('fotoModal').src=foto;
+  document.getElementById('nomeModal').innerText=nome;
+  document.getElementById('cargoModal').innerText=cargo;
+  document.getElementById('modal').classList.add('aberto');
+}
+function fechar(){ document.getElementById('modal').classList.remove('aberto'); }
+</script>
+</body>
+</html>
