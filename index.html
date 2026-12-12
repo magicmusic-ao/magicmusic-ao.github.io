@@ -60,6 +60,17 @@ body { background:#000; color:#fff; }
 .artista-card img { width:100%; height:100%; object-fit:cover; display:block; }
 .artista-card .nome { position:absolute; left:0; right:0; bottom:0; padding:40px 12px 12px; background:linear-gradient(to top, rgba(0,0,0,0.95), transparent); font-size:24px; font-weight:900; line-height:1.05; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,0.9); }
 .artista-card .cargo { display:block; font-size:9px; font-weight:400; color:#fff; margin-top:4px; letter-spacing:2px; text-transform:uppercase; }
+.bastidores { background:#000; padding:34px 20px 30px; }
+.bastidores .label-b { font-size:12px; letter-spacing:4px; color:#FFD700; font-weight:900; }
+.bastidores h2 { font-size:34px; font-weight:900; line-height:1.05; margin-top:8px; }
+.bastidores h2 span { color:#ff2e9a; }
+.bastidores p { margin-top:10px; color:#aaa; font-size:15px; line-height:1.5; }
+.videos-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px; }
+.video-card { position:relative; border-radius:18px; overflow:hidden; padding:3px; background:linear-gradient(45deg,#FFD700,#ff2e9a,#FFD700,#ff7a3d); background-size:300% 300%; animation:bordaOuro 3s linear infinite; box-shadow:0 0 18px rgba(255,46,154,0.5); animation:bordaOuro 3s linear infinite, videoFlutuar 4s ease-in-out infinite; }
+@keyframes videoFlutuar { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+.video-card video { width:100%; height:230px; object-fit:cover; display:block; border-radius:15px; background:#111; }
+.video-card .legenda { position:absolute; left:0; right:0; bottom:0; padding:36px 12px 10px; background:linear-gradient(to top, rgba(0,0,0,0.9), transparent); font-size:14px; font-weight:900; line-height:1.2; }
+.video-card .legenda small { display:block; font-size:10px; font-weight:400; color:#FFD700; letter-spacing:2px; margin-top:3px; }
 #modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:100; align-items:center; justify-content:center; flex-direction:column; padding:20px; }
 #modal.aberto { display:flex; }
 #modal img { max-width:100%; max-height:80vh; border-radius:16px; border:3px solid #FFD700; box-shadow:0 0 30px rgba(255,215,0,0.7); object-fit:contain; }
@@ -150,6 +161,17 @@ body { background:#000; color:#fff; }
     <div class="artista-card" onclick="abrir('Artista2.png','Wonder Beat In The Track','Produtor')"><div class="inner"><img src="Artista2.png" alt="Wonder Beat In The Track"><div class="nome">Wonder Beat<br>In The Track<span class="cargo">Produtor</span></div></div></div>
     <div class="artista-card" onclick="abrir('Artista3.png','Adilson-k No Beat','Produtor')"><div class="inner"><img src="Artista3.png" alt="Adilson-k No Beat"><div class="nome">Adilson-k<br>No Beat<span class="cargo">Produtor</span></div></div></div>
     <div class="artista-card" onclick="abrir('Artista4.png','Tony Dalas','Cantor')"><div class="inner"><img src="Artista4.png" alt="Tony Dalas"><div class="nome">Tony Dalas<span class="cargo">Cantor</span></div></div></div>
+  </div>
+</section>
+<section class="bastidores" id="bastidores">
+  <div class="label-b">🎬 BASTIDORES</div>
+  <h2>Por trás<br><span>da MAGIA</span></h2>
+  <p>Vê como nasce a música no nosso estúdio. Gravações, ensaios, risos e muito talento. Clica no vídeo para ouvir 🔊</p>
+  <div class="videos-grid">
+    <div class="video-card"><video src="Video1.mp4" autoplay muted loop playsinline controls></video><div class="legenda">No Estúdio 🎤<small>BASTIDORES • 01</small></div></div>
+    <div class="video-card"><video src="Video2.mp4" autoplay muted loop playsinline controls></video><div class="legenda">A Criar Beat 🎹<small>BASTIDORES • 02</small></div></div>
+    <div class="video-card"><video src="Video3.mp4" autoplay muted loop playsinline controls></video><div class="legenda">A Gravar Voz 🎙️<small>BASTIDORES • 03</small></div></div>
+    <div class="video-card"><video src="Video4.mp4" autoplay muted loop playsinline controls></video><div class="legenda">Energia Magic ✨<small>BASTIDORES • 04</small></div></div>
   </div>
 </section>
 <footer class="rodape" id="contactos">
