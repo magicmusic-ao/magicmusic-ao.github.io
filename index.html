@@ -8,8 +8,8 @@
 * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
 body { background:#000; color:#fff; }
 .hero { position:relative; width:100%; height:92vh; overflow:hidden; background:#000; }
-.hero img.fundo { width:100%; height:100%; object-fit:cover; object-position:center 35%; display:block; transform:scale(1.45); }
-.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0) 55%, rgba(0,0,0,0.25)); pointer-events:none; }
+.hero img.fundo { width:100%; height:100%; object-fit:cover; object-position:center center; display:block; filter:brightness(1.05); }
+.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0) 55%, rgba(0,0,0,0.2)); pointer-events:none; }
 .logo-topo { position:absolute; top:14px; left:14px; display:flex; align-items:center; gap:10px; z-index:20; animation:logoFlutuar 3s ease-in-out infinite; }
 @keyframes logoFlutuar { 0%,100%{ transform:translateY(0) scale(1); } 50%{ transform:translateY(-6px) scale(1.04); } }
 .logo-topo img { width:60px; height:60px; object-fit:contain; background:#fff; border-radius:14px; padding:4px; border:2px solid #fff; box-shadow:0 0 18px #FFD700; animation:logoBrilho 2s ease-in-out infinite; }
