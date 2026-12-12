@@ -55,6 +55,20 @@ body { background:#000; color:#fff; }
 #modal .nome-modal { margin-top:14px; font-size:22px; font-weight:900; text-align:center; color:#fff; }
 #modal .cargo-modal { font-size:11px; color:#fff; letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
 #modal .dica { margin-top:10px; font-size:12px; color:#FFD700; }
+.rodape { background:#000; padding:40px 20px 30px; border-top:1px solid #222; }
+.rodape .logo-rodape { display:flex; align-items:center; gap:12px; }
+.rodape .logo-rodape img { width:70px; height:70px; object-fit:contain; background:#fff; border-radius:16px; padding:5px; border:2px solid #FFD700; }
+.rodape .logo-rodape .t { font-size:22px; font-weight:900; letter-spacing:3px; line-height:1.1; }
+.rodape .logo-rodape .t span { display:block; font-size:13px; letter-spacing:5px; color:#FFD700; }
+.rodape .menu { display:flex; flex-wrap:wrap; gap:22px; margin-top:34px; }
+.rodape .menu a { color:#ddd; text-decoration:none; font-size:17px; }
+.rodape .menu a:hover { color:#FFD700; }
+.rodape .social { display:flex; flex-wrap:wrap; gap:22px; margin-top:32px; }
+.rodape .social a { color:#bbb; text-decoration:none; font-size:17px; }
+.rodape .social a:hover { color:#fff; }
+.rodape .linha { height:1px; background:#222; margin:34px 0 16px; }
+.rodape .copy { font-size:12px; color:#777; line-height:1.5; }
+.rodape .copy b { color:#fff; }
 </style>
 </head>
 <body>
@@ -65,13 +79,13 @@ body { background:#000; color:#fff; }
     <div class="txt">MAGIC MUSIC<span>RECORDZ</span></div>
   </div>
 </section>
-<section class="quem-somos">
+<section class="quem-somos" id="sobre">
   <div class="label">QUEM SOMOS</div>
   <h2>Mais que música.<br><span>Somos MAGIA.</span></h2>
   <p class="bio">Somos a <b>Magic Music</b>, uma empresa do ramo de artes e entretenimento, que possui uma produtora de gravação musical. Atuando no ramo há <b>mais de 10 anos</b>, e já produzimos artistas conceituados no mercado <b>Angolano e Africano</b>.</p>
   <div class="final">Oferecemos qualidade, eficiência e dinamismo em nossos serviços.</div>
 </section>
-<section class="servicos">
+<section class="servicos" id="servicos">
   <div class="servicos-head"><h2>NOSSOS<br><span>SERVIÇOS</span></h2><p>Passa o dedo para o lado 👉🏿 para ver cada serviço.</p></div>
   <div class="servico-bloco"><div class="servico-titulo"><div class="num">1</div><h3>Captação<small>Gravação de voz no estúdio</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600&q=80"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=600&q=80"><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&q=80"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
   <div class="servico-bloco"><div class="servico-titulo"><div class="num">2</div><h3>Produção, Mix e Master<small>Beat, mistura e masterização</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=600&q=80"><img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=600&q=80"><img src="https://images.unsplash.com/photo-1520170350707-bd0b52f945a0?w=600&q=80"><img src="https://images.unsplash.com/photo-1558584673-c834fb1ccb00?w=600&q=80"><img src="https://images.unsplash.com/photo-1619983081563-430f63602796?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
@@ -80,7 +94,7 @@ body { background:#000; color:#fff; }
   <div class="servico-bloco"><div class="servico-titulo"><div class="num">5</div><h3>Organização e Identidade Visual<small>Marca, capa, estilo do artista</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=80"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80"><img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=600&q=80"><img src="https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
   <div class="servico-bloco"><div class="servico-titulo"><div class="num">6</div><h3>Spot Publicitário e Jingle<small>Publicidade para rádio e TV</small></h3></div><div class="galeria"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&q=80"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600&q=80"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=600&q=80"><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&q=80"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80"></div><div class="swipe">← Desliza para ver mais →</div></div>
 </section>
-<section class="artistas">
+<section class="artistas" id="artistas">
   <div class="artistas-topo">
     <div><h2>Os nossos<br>artistas</h2><p>Talentos com identidade. Música sem fronteiras.<br><span style="color:#FFD700;font-weight:700;">Clica na foto para ver inteira 👆🏿</span></p></div>
     <a class="ver-todos" href="#">Ver todos ↗</a>
@@ -92,6 +106,27 @@ body { background:#000; color:#fff; }
     <div class="artista-card" onclick="abrir('Artista4.png','Tony Dalas','Cantor')"><div class="inner"><img src="Artista4.png" alt="Tony Dalas"><div class="nome">Tony Dalas<span class="cargo">Cantor</span></div></div></div>
   </div>
 </section>
+<footer class="rodape" id="contactos">
+  <div class="logo-rodape">
+    <img src="Logo.jpg" alt="Magic Music Recordz">
+    <div class="t">MAGIC MUSIC<span>RECORDZ</span></div>
+  </div>
+  <div class="menu">
+    <a href="#sobre">Sobre nós</a>
+    <a href="#artistas">Notícias</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#contactos">Contactos</a>
+  </div>
+  <div class="social">
+    <a href="https://www.instagram.com/magic_music_recordz?lqvp=NHJ0eTcwdWs4eXY3" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61597735430406" target="_blank">Facebook</a>
+    <a href="https://www.tiktok.com/@magic.music51?_r=1&_t=ZS-9CAbX6G4sM9" target="_blank">TikTok</a>
+    <a href="https://x.com/MagicMagicrecor" target="_blank">X</a>
+    <a href="https://www.youtube.com/@MagicMusicRecordz" target="_blank">YouTube</a>
+  </div>
+  <div class="linha"></div>
+  <div class="copy"><b>© 2026 MAGIC MUSIC RECORDZ</b><br>Mais que música. Somos MAGIA. Luanda - Angola.</div>
+</footer>
 <div id="modal" onclick="fechar()">
   <div class="fechar" onclick="fechar()">×</div>
   <img id="fotoModal" src="">
