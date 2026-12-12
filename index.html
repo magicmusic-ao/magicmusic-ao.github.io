@@ -9,10 +9,23 @@
 body { background:#000; color:#fff; }
 .hero { position:relative; width:100%; height:92vh; overflow:hidden; }
 .hero img.fundo { width:100%; height:118%; object-fit:cover; object-position:center bottom; margin-top:-48px; margin-bottom:-60px; display:block; }
-.logo-topo { position:absolute; top:14px; left:14px; display:flex; align-items:center; gap:10px; z-index:10; }
-.logo-topo img { width:60px; height:60px; object-fit:contain; background:#fff; border-radius:14px; padding:4px; border:2px solid #fff; box-shadow:0 4px 15px rgba(0,0,0,0.7); }
+.hero::after { content:""; position:absolute; left:0; right:0; bottom:0; top:0; background:linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.35)); pointer-events:none; }
+.topo-bar { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:flex-start; padding:14px; z-index:20; }
+.logo-topo { display:flex; align-items:center; gap:10px; animation:logoFlutuar 3s ease-in-out infinite; }
+@keyframes logoFlutuar { 0%,100%{ transform:translateY(0) scale(1); } 50%{ transform:translateY(-6px) scale(1.04); } }
+.logo-topo img { width:60px; height:60px; object-fit:contain; background:#fff; border-radius:14px; padding:4px; border:2px solid #fff; box-shadow:0 0 18px #FFD700, 0 4px 15px rgba(0,0,0,0.7); animation:logoBrilho 2s ease-in-out infinite; }
+@keyframes logoBrilho { 0%,100%{ box-shadow:0 0 10px #FFD700; } 50%{ box-shadow:0 0 28px #FFD700, 0 0 40px #ff2e9a; } }
 .logo-topo .txt { font-size:15px; font-weight:900; letter-spacing:3px; color:#fff; line-height:1.2; text-shadow:0 2px 10px #000; }
 .logo-topo .txt span { display:block; font-size:11px; letter-spacing:4px; }
+.btn-apoio { background:linear-gradient(90deg,#FFD700,#ff2e9a); color:#000; font-weight:900; font-size:13px; padding:11px 14px; border-radius:50px; border:none; cursor:pointer; box-shadow:0 0 18px rgba(255,215,0,0.8); animation:apoioPulsar 1.6s ease-in-out infinite; white-space:nowrap; }
+@keyframes apoioPulsar { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.07); } }
+.slogan { position:absolute; left:20px; right:20px; bottom:70px; z-index:15; }
+.slogan h1 { font-size:44px; font-weight:900; line-height:1.05; text-shadow:0 4px 20px #000; }
+.slogan h1 .linha1 { display:block; animation:mergulho 3s ease-in-out infinite; }
+.slogan h1 .linha2 { display:block; animation:mergulho 3s ease-in-out infinite; animation-delay:0.4s; }
+.slogan h1 .linha3 { display:block; background:linear-gradient(90deg,#ff7a3d,#ff2e9a,#FFD700); -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:mergulho 3s ease-in-out infinite; animation-delay:0.8s; }
+@keyframes mergulho { 0%{ transform:translateY(-30px) scale(0.95); opacity:0; } 25%{ transform:translateY(8px) scale(1.02); opacity:1; } 45%{ transform:translateY(-3px) scale(1); } 65%{ transform:translateY(2px); } 100%{ transform:translateY(0); opacity:1; } }
+.slogan p { margin-top:16px; font-size:16px; line-height:1.5; color:#e8e8e8; max-width:320px; text-shadow:0 2px 10px #000; }
 .quem-somos { background:#0a0a0a; padding:32px 20px 10px; }
 .quem-somos .label { font-size:12px; letter-spacing:4px; color:#ff2e9a; font-weight:900; }
 .quem-somos h2 { font-size:38px; font-weight:900; margin:8px 0 16px; line-height:1; }
@@ -48,6 +61,16 @@ body { background:#000; color:#fff; }
 @keyframes nomeMexer { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
 .artista-card .cargo { display:block; font-size:9px; font-weight:400; color:#fff; margin-top:4px; letter-spacing:2px; text-transform:uppercase; animation:cargoPiscar 1.8s ease-in-out infinite; text-shadow:0 1px 6px rgba(0,0,0,0.9); }
 @keyframes cargoPiscar { 0%,100%{ opacity:1; } 50%{ opacity:0.6; } }
+.videos { background:#000; padding:34px 20px; }
+.videos h2 { font-size:34px; font-weight:900; line-height:1.05; }
+.videos h2 span { color:#ff2e9a; }
+.videos p { margin-top:10px; color:#aaa; font-size:15px; }
+.videos-lista { display:flex; flex-direction:column; gap:18px; margin-top:22px; }
+.video-card { background:#111; border:1px solid #222; border-radius:18px; overflow:hidden; }
+.video-card video { width:100%; display:block; background:#000; }
+.video-card .v-info { padding:14px 16px; }
+.video-card .v-info b { font-size:17px; }
+.video-card .v-info small { display:block; color:#aaa; font-size:13px; margin-top:4px; }
 #modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:100; align-items:center; justify-content:center; flex-direction:column; padding:20px; }
 #modal.aberto { display:flex; }
 #modal img { max-width:100%; max-height:80vh; border-radius:16px; border:3px solid #FFD700; box-shadow:0 0 30px rgba(255,215,0,0.7); object-fit:contain; }
@@ -82,14 +105,37 @@ body { background:#000; color:#fff; }
 .rodape .linha { height:1px; background:#222; margin:34px 0 16px; }
 .rodape .copy { font-size:12px; color:#777; line-height:1.5; }
 .rodape .copy b { color:#fff; }
+.chat-box { display:none; position:fixed; bottom:88px; right:14px; left:14px; max-width:380px; margin-left:auto; background:#fff; color:#000; border-radius:18px; overflow:hidden; z-index:200; box-shadow:0 10px 40px rgba(0,0,0,0.6); }
+.chat-box.aberto { display:block; }
+.chat-topo { background:#111; color:#fff; padding:14px; display:flex; align-items:center; gap:10px; }
+.chat-topo img { width:38px; height:38px; border-radius:50%; background:#fff; object-fit:contain; padding:3px; }
+.chat-topo b { font-size:15px; }
+.chat-topo small { display:block; color:#25D366; font-size:12px; }
+.chat-topo .x { margin-left:auto; font-size:22px; cursor:pointer; }
+.chat-msgs { height:280px; overflow-y:auto; padding:12px; background:#ece5dd; display:flex; flex-direction:column; gap:8px; }
+.msg { max-width:85%; padding:9px 12px; border-radius:14px; font-size:14px; line-height:1.4; }
+.msg.bot { background:#fff; align-self:flex-start; border-bottom-left-radius:4px; }
+.msg.eu { background:#dcf8c6; align-self:flex-end; border-bottom-right-radius:4px; }
+.chat-opcoes { display:flex; flex-wrap:wrap; gap:6px; padding:8px 12px; background:#fff; }
+.chat-opcoes button { background:#eee; border:1px solid #ddd; padding:7px 10px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; }
+.chat-input { display:flex; padding:10px; gap:8px; background:#fff; border-top:1px solid #eee; }
+.chat-input input { flex:1; border:1px solid #ddd; border-radius:20px; padding:10px 12px; outline:none; font-size:14px; }
+.chat-input button { background:#25D366; color:#fff; border:none; width:44px; height:44px; border-radius:50%; font-size:18px; cursor:pointer; }
 </style>
 </head>
 <body>
 <section class="hero">
   <img class="fundo" src="Fundo.jpg" alt="Magic Music Recordz">
-  <div class="logo-topo">
-    <img src="Logo.jpg" alt="Logo">
-    <div class="txt">MAGIC MUSIC<span>RECORDZ</span></div>
+  <div class="topo-bar">
+    <div class="logo-topo">
+      <img src="Logo.jpg" alt="Logo">
+      <div class="txt">MAGIC MUSIC<span>RECORDZ</span></div>
+    </div>
+    <button class="btn-apoio" onclick="abrirChat()">🎧 Apoio Gravador</button>
+  </div>
+  <div class="slogan">
+    <h1><span class="linha1">Criando artistas.</span><span class="linha2">Transformando</span><span class="linha3">vidas.</span></h1>
+    <p>Descobre a música, as histórias e os talentos da Magic Music.</p>
   </div>
 </section>
 <section class="quem-somos" id="sobre">
@@ -117,6 +163,24 @@ body { background:#000; color:#fff; }
     <div class="artista-card" onclick="abrir('Artista2.png','Wonder Beat In The Track','Produtor')"><div class="inner"><img src="Artista2.png" alt="Wonder Beat In The Track"><div class="nome">Wonder Beat<br>In The Track<span class="cargo">Produtor</span></div></div></div>
     <div class="artista-card" onclick="abrir('Artista3.png','Adilson-k No Beat','Produtor')"><div class="inner"><img src="Artista3.png" alt="Adilson-k No Beat"><div class="nome">Adilson-k<br>No Beat<span class="cargo">Produtor</span></div></div></div>
     <div class="artista-card" onclick="abrir('Artista4.png','Tony Dalas','Cantor')"><div class="inner"><img src="Artista4.png" alt="Tony Dalas"><div class="nome">Tony Dalas<span class="cargo">Cantor</span></div></div></div>
+  </div>
+</section>
+<section class="videos" id="videos">
+  <h2>NOSSOS<br><span>VÍDEOS 🎬</span></h2>
+  <p>Os vídeos tocam sozinhos. Clica no vídeo para ouvir com som.</p>
+  <div class="videos-lista">
+    <div class="video-card">
+      <video src="Video1.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+      <div class="v-info"><b>Vídeo 1 - Magic Music Recordz</b><small>Estúdio • Produção • Magia</small></div>
+    </div>
+    <div class="video-card">
+      <video src="Video2.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+      <div class="v-info"><b>Vídeo 2 - Nos Bastidores</b><small>Gravação • Artistas • Energia</small></div>
+    </div>
+    <div class="video-card">
+      <video src="Video3.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+      <div class="v-info"><b>Vídeo 3 - Novo Talento</b><small>Mais que música. Somos MAGIA.</small></div>
+    </div>
   </div>
 </section>
 <footer class="rodape" id="contactos">
@@ -152,6 +216,24 @@ body { background:#000; color:#fff; }
   <div class="linha"></div>
   <div class="copy"><b>© 2026 MAGIC MUSIC RECORDZ</b><br>Mais que música. Somos MAGIA. Luanda - Angola.</div>
 </footer>
+<div class="chat-box" id="chatBox">
+  <div class="chat-topo">
+    <img src="Logo.jpg" alt="Logo">
+    <div><b>Magic Music Recordz</b><small>● Online - Responde já</small></div>
+    <div class="x" onclick="fecharChat()">×</div>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-opcoes">
+    <button onclick="enviarRapido('Quero gravar uma música')">🎤 Quero gravar</button>
+    <button onclick="enviarRapido('Quanto custa gravar?')">💰 Preços</button>
+    <button onclick="enviarRapido('Quero um beat')">🎹 Quero um beat</button>
+    <button onclick="enviarRapido('Quero falar no WhatsApp')">💬 WhatsApp</button>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Escreve a tua mensagem..." onkeydown="if(event.key==='Enter') enviarMsg()">
+    <button onclick="enviarMsg()">➤</button>
+  </div>
+</div>
 <div id="modal" onclick="fechar()">
   <div class="fechar" onclick="fechar()">×</div>
   <img id="fotoModal" src="">
@@ -166,8 +248,60 @@ function abrir(foto,nome,cargo){
   document.getElementById('cargoModal').innerText=cargo;
   document.getElementById('modal').classList.add('aberto');
 }
-function fechar(){
-  document.getElementById('modal').classList.remove('aberto');
+function fechar(){ document.getElementById('modal').classList.remove('aberto'); }
+let chatAbertoAntes = false;
+function abrirChat(){
+  document.getElementById('chatBox').classList.add('aberto');
+  if(!chatAbertoAntes){
+    chatAbertoAntes = true;
+    setTimeout(function(){
+      addMsg('bot','Olá! Bem-vindo à MAGIC MUSIC RECORDZ ✨🎶');
+      setTimeout(function(){ addMsg('bot','Mais que música. Somos MAGIA. Como posso ajudar-te hoje?'); },800);
+      setTimeout(function(){ addMsg('bot','Podes escolher aqui em baixo: 🎤 Gravar • 💰 Preços • 🎹 Beat • 💬 WhatsApp'); },1600);
+    },300);
+  }
+}
+function fecharChat(){ document.getElementById('chatBox').classList.remove('aberto'); }
+function addMsg(tipo, texto){
+  var box = document.getElementById('chatMsgs');
+  var d = document.createElement('div');
+  d.className = 'msg ' + tipo;
+  d.innerText = texto;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+function enviarRapido(texto){ enviarMsgTexto(texto); }
+function enviarMsg(){
+  var inp = document.getElementById('chatInput');
+  var t = inp.value.trim();
+  if(!t) return;
+  inp.value='';
+  enviarMsgTexto(t);
+}
+function enviarMsgTexto(t){
+  addMsg('eu', t);
+  setTimeout(function(){
+    var baixo = t.toLowerCase();
+    var resp = '';
+    if(baixo.includes('preço') || baixo.includes('preco') || baixo.includes('custa') || baixo.includes('quanto')){
+      resp = '💰 Para preços e pacotes, fala connosco no WhatsApp +244 957 923 239. Temos preços especiais para novos talentos! Queres que te leve para lá?';
+    } else if(baixo.includes('gravar') || baixo.includes('música') || baixo.includes('musica') || baixo.includes('cantar')){
+      resp = '🎤 Perfeito! Fazemos Captação, Produção, Mix e Master no nosso estúdio em Luanda. Que estilo queres gravar? Afro House, Zouk, Rap, R&B?';
+    } else if(baixo.includes('beat') || baixo.includes('instrumental')){
+      resp = '🎹 Temos beats originais! Fala com o Wonder Beat e o Adilson-k No Beat. Queres um beat exclusivo só para ti?';
+    } else if(baixo.includes('whatsapp') || baixo.includes('falar')){
+      resp = '💬 Clica aqui para falar agora no WhatsApp: wa.me/244957923239 - Respondemos rápido! 🔥';
+    } else if(baixo.includes('olá') || baixo.includes('ola') || baixo.includes('bom dia') || baixo.includes('boa tarde') || baixo.includes('boa noite')){
+      resp = 'Olá! Bem-vindo à Magic Music ✨ Como posso ajudar-te? Queres gravar, saber preços ou ouvir beats?';
+    } else if(baixo.includes('onde') || baixo.includes('local') || baixo.includes('endereço')){
+      resp = '📍 Estamos em Luanda - Angola. Manda mensagem no WhatsApp +244 957 923 239 que enviamos a localização do estúdio!';
+    } else if(baixo.includes('obrigado') || baixo.includes('obrigada')){
+      resp = 'De nada! É um prazer ✨ A Magic está contigo. Quando quiseres gravar, é só falar!';
+    } else {
+      resp = 'Obrigado pela mensagem! ✨ Um dos nossos produtores vai falar contigo. Enquanto isso, queres gravar uma música, saber preços ou falar no WhatsApp?';
+    }
+    addMsg('bot', resp);
+  },900);
 }
 </script>
 </body>
