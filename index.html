@@ -66,6 +66,19 @@ body { background:#000; color:#fff; }
 .rodape .social { display:flex; flex-wrap:wrap; gap:22px; margin-top:32px; }
 .rodape .social a { color:#bbb; text-decoration:none; font-size:17px; }
 .rodape .social a:hover { color:#fff; }
+.contactos-box { margin-top:34px; background:#111; border:1px solid #222; border-radius:18px; padding:20px; }
+.contactos-box h3 { font-size:20px; font-weight:900; letter-spacing:2px; }
+.contactos-box h3 span { color:#FFD700; }
+.contactos-box .linha-c { margin-top:16px; display:flex; flex-direction:column; gap:12px; }
+.contactos-box .linha-c a { color:#fff; text-decoration:none; font-size:18px; font-weight:700; display:block; }
+.contactos-box .linha-c a small { display:block; font-size:12px; color:#aaa; font-weight:400; margin-top:2px; letter-spacing:1px; }
+.contactos-box .email { margin-top:16px; font-size:16px; color:#fff; word-break:break-all; }
+.contactos-box .email small { display:block; font-size:12px; color:#aaa; margin-bottom:4px; letter-spacing:1px; }
+.contactos-box .email a { color:#FFD700; text-decoration:none; font-weight:700; }
+.btn-wpp { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:20px; background:#25D366; color:#fff; text-decoration:none; font-size:18px; font-weight:900; padding:16px 14px; border-radius:50px; text-align:center; animation:wppBrilho 1.6s ease-in-out infinite; box-shadow:0 0 20px rgba(37,211,102,0.7); }
+@keyframes wppBrilho { 0%,100%{ transform:scale(1); box-shadow:0 0 15px rgba(37,211,102,0.6); } 50%{ transform:scale(1.04); box-shadow:0 0 35px rgba(37,211,102,1); } }
+.btn-wpp small { display:block; font-size:11px; font-weight:700; opacity:0.9; }
+.btn-wpp .txt-wpp { line-height:1.2; text-align:left; }
 .rodape .linha { height:1px; background:#222; margin:34px 0 16px; }
 .rodape .copy { font-size:12px; color:#777; line-height:1.5; }
 .rodape .copy b { color:#fff; }
@@ -123,6 +136,18 @@ body { background:#000; color:#fff; }
     <a href="https://www.tiktok.com/@magic.music51?_r=1&_t=ZS-9CAbX6G4sM9" target="_blank">TikTok</a>
     <a href="https://x.com/MagicMagicrecor" target="_blank">X</a>
     <a href="https://www.youtube.com/@MagicMusicRecordz" target="_blank">YouTube</a>
+  </div>
+  <div class="contactos-box">
+    <h3>CONTACTOS <span>📞</span></h3>
+    <div class="linha-c">
+      <a href="tel:+244957923239">+244 957 923 239<small>CLICA PARA LIGAR - WHATSAPP</small></a>
+      <a href="tel:+244941464143">+244 941 464 143<small>CLICA PARA LIGAR</small></a>
+    </div>
+    <div class="email"><small>EMAIL</small><a href="mailto:magicmusicrecordz@gmail.com">magicmusicrecordz@gmail.com</a></div>
+    <a class="btn-wpp" href="https://wa.me/244957923239?text=Ol%C3%A1%20Magic%20Music%20Recordz!%20Quero%20falar%20com%20a%20produtora." target="_blank">
+      <span style="font-size:28px;">💬</span>
+      <span class="txt-wpp">Falar no WhatsApp<small>Fala agora com a produtora • Resposta rápida</small></span>
+    </a>
   </div>
   <div class="linha"></div>
   <div class="copy"><b>© 2026 MAGIC MUSIC RECORDZ</b><br>Mais que música. Somos MAGIA. Luanda - Angola.</div>
