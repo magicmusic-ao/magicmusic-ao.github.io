@@ -9,13 +9,19 @@
 body { background:#000; color:#fff; }
 .hero { position:relative; width:100%; height:92vh; overflow:hidden; background:#000; }
 .hero img.fundo { width:100%; height:100%; object-fit:cover; object-position:center center; display:block; filter:brightness(1.05); }
-.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0) 55%, rgba(0,0,0,0.2)); pointer-events:none; }
+.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.05) 55%, rgba(0,0,0,0.25)); pointer-events:none; }
 .logo-topo { position:absolute; top:14px; left:14px; display:flex; align-items:center; gap:10px; z-index:20; animation:logoFlutuar 3s ease-in-out infinite; }
 @keyframes logoFlutuar { 0%,100%{ transform:translateY(0) scale(1); } 50%{ transform:translateY(-6px) scale(1.04); } }
 .logo-topo img { width:60px; height:60px; object-fit:contain; background:#fff; border-radius:14px; padding:4px; border:2px solid #fff; box-shadow:0 0 18px #FFD700; animation:logoBrilho 2s ease-in-out infinite; }
 @keyframes logoBrilho { 0%,100%{ box-shadow:0 0 10px #FFD700; } 50%{ box-shadow:0 0 28px #FFD700, 0 0 40px #ff2e9a; } }
 .logo-topo .txt { font-size:15px; font-weight:900; letter-spacing:3px; color:#fff; line-height:1.2; text-shadow:0 2px 10px #000; }
 .logo-topo .txt span { display:block; font-size:11px; letter-spacing:4px; }
+.frase-meio { position:absolute; left:20px; right:20px; top:46%; transform:translateY(-50%); z-index:15; text-align:center; }
+.frase-meio .linha1 { font-size:16px; font-weight:900; letter-spacing:4px; color:#FFD700; text-shadow:0 2px 12px #000; animation:subir 1s ease forwards; }
+.frase-meio h1 { font-size:42px; line-height:1.02; font-weight:900; margin-top:8px; background:linear-gradient(90deg,#FFD700,#fff,#ff2e9a,#FFD700); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; animation:brilhoTexto 3s linear infinite, subir 1.2s ease forwards; filter:drop-shadow(0 3px 12px rgba(0,0,0,0.8)); }
+.frase-meio h1 span { display:block; }
+@keyframes brilhoTexto { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
+@keyframes subir { 0%{opacity:0; transform:translateY(18px)} 100%{opacity:1; transform:translateY(0)} }
 .slogan { position:absolute; left:20px; right:20px; bottom:38px; z-index:15; text-align:center; display:flex; flex-direction:column; align-items:center; }
 .slogan p { font-size:17px; line-height:1.5; color:#fff; max-width:320px; text-shadow:0 2px 10px #000; font-weight:700; text-align:center; }
 .btn-apoio-branco { display:inline-flex; align-items:center; justify-content:center; gap:7px; margin-top:16px; background:#fff; color:#000; font-weight:900; font-size:14px; padding:11px 22px; border-radius:50px; border:none; cursor:pointer; box-shadow:0 0 18px rgba(255,255,255,0.8); animation:apoioBranco 1.8s ease-in-out infinite; }
@@ -108,6 +114,10 @@ body { background:#000; color:#fff; }
   <div class="logo-topo">
     <img src="Logo.jpg" alt="Logo">
     <div class="txt">MAGIC MUSIC<span>RECORDZ</span></div>
+  </div>
+  <div class="frase-meio">
+    <div class="linha1">CRIANDO TALENTOS</div>
+    <h1><span>Transformamos</span><span>Artistas.</span></h1>
   </div>
   <div class="slogan">
     <p>Descobre a música, as histórias e os talentos da Magic Music.</p>
