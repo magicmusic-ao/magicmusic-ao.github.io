@@ -73,7 +73,31 @@ body { background:#000; color:#fff; overflow-x:hidden; }
 .artista-card img { width:100%; height:100%; object-fit:cover; display:block; }
 .artista-card .nome { position:absolute; left:0; right:0; bottom:0; padding:40px 12px 12px; background:linear-gradient(to top, rgba(0,0,0,0.95), transparent); font-size:24px; font-weight:900; line-height:1.05; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,0.9); }
 .artista-card .cargo { display:block; font-size:9px; font-weight:400; color:#fff; margin-top:4px; letter-spacing:2px; text-transform:uppercase; }
-.bastidores { background:#000; padding:34px 20px 30px; }
+.musicas { background:#000; padding:34px 20px 30px; }
+.musicas .label-m { font-size:12px; letter-spacing:4px; color:#FFD700; font-weight:900; }
+.musicas h2 { font-size:34px; font-weight:900; line-height:1.05; margin-top:8px; }
+.musicas h2 span { color:#ff2e9a; }
+.musicas p { margin-top:10px; color:#aaa; font-size:15px; line-height:1.5; }
+.player-box { margin-top:20px; background:linear-gradient(135deg,#1a1a1a,#0a0a0a); border:2px solid #FFD700; border-radius:20px; padding:20px; text-align:center; box-shadow:0 0 25px rgba(255,215,0,0.3); }
+.player-capa { width:110px; height:110px; border-radius:18px; object-fit:cover; margin:0 auto; border:2px solid #ff2e9a; display:block; }
+.player-capa.tocando { animation:girar 6s linear infinite; border-radius:50%; }
+@keyframes girar { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.player-titulo { margin-top:14px; font-size:20px; font-weight:900; }
+.player-artista { font-size:13px; color:#FFD700; letter-spacing:2px; margin-top:4px; }
+.player-controles { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:16px; }
+.btn-player { width:52px; height:52px; border-radius:50%; border:none; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.btn-player.pequeno { width:44px; height:44px; background:#333; color:#fff; font-size:16px; }
+.btn-player.play { width:64px; height:64px; background:linear-gradient(90deg,#FFD700,#ff2e9a); color:#fff; font-size:26px; box-shadow:0 0 20px rgba(255,46,154,0.6); }
+.player-barra-wrap { margin-top:16px; display:flex; align-items:center; gap:8px; font-size:11px; color:#aaa; }
+.player-barra-wrap input { flex:1; accent-color:#FFD700; }
+.lista-musicas { margin-top:16px; display:flex; flex-direction:column; gap:8px; }
+.musica-item { display:flex; align-items:center; gap:12px; background:#111; border:1px solid #222; border-radius:14px; padding:12px; cursor:pointer; text-align:left; }
+.musica-item.ativa { border-color:#FFD700; background:#1a1500; }
+.musica-item img { width:48px; height:48px; border-radius:10px; object-fit:cover; }
+.musica-item .mi-titulo { font-size:15px; font-weight:900; }
+.musica-item .mi-artista { font-size:12px; color:#aaa; }
+.musica-item .mi-play { margin-left:auto; font-size:18px; }
+.bastidores { background:#0a0a0a; padding:34px 20px 30px; }
 .bastidores .label-b { font-size:12px; letter-spacing:4px; color:#FFD700; font-weight:900; }
 .bastidores h2 { font-size:34px; font-weight:900; line-height:1.05; margin-top:8px; }
 .bastidores h2 span { color:#ff2e9a; }
@@ -185,6 +209,31 @@ body { background:#000; color:#fff; overflow-x:hidden; }
     <div class="artista-card" onclick="abrir('Artista4.png','Tony Dalas','Cantor')"><div class="inner"><img src="Artista4.png" alt="Tony Dalas"><div class="nome">Tony Dalas<span class="cargo">Cantor</span></div></div></div>
   </div>
 </section>
+
+<!-- 🎵 OUVE A NOSSA MUSICA -->
+<section class="musicas" id="musicas">
+  <div class="label-m">🎵 OUVE AGORA</div>
+  <h2>Ouve a nossa<br><span>Música</span></h2>
+  <p>Clica no play e ouve as músicas da Magic Music. Se gostares, fala connosco para gravares a tua! 🔊</p>
+  <div class="player-box">
+    <img class="player-capa" id="capaPlayer" src="Artista1.png" alt="Capa">
+    <div class="player-titulo" id="tituloPlayer">Marcelo KP</div>
+    <div class="player-artista" id="artistaPlayer">MARCELO KP • MAGIC MUSIC</div>
+    <div class="player-controles">
+      <button class="btn-player pequeno" onclick="anterior()">⏮</button>
+      <button class="btn-player play" id="btnPlay" onclick="tocarPausar()">▶</button>
+      <button class="btn-player pequeno" onclick="proxima()">⏭</button>
+    </div>
+    <div class="player-barra-wrap"><span id="tempoAtual">0:00</span><input type="range" id="barraMusica" value="0" min="0" max="100" oninput="mudarTempo(this.value)"><span id="tempoTotal">0:00</span></div>
+    <audio id="audioPlayer" preload="metadata"></audio>
+  </div>
+  <div class="lista-musicas">
+    <div class="musica-item ativa" id="item0" onclick="escolherMusica(0)"><img src="Artista1.png"><div><div class="mi-titulo">Marcelo KP</div><div class="mi-artista">Cantor • Magic Music</div></div><div class="mi-play">▶</div></div>
+    <div class="musica-item" id="item1" onclick="escolherMusica(1)"><img src="Artista3.png"><div><div class="mi-titulo">Adilson-k No Beat</div><div class="mi-artista">Produtor • Magic Music</div></div><div class="mi-play">▶</div></div>
+    <div class="musica-item" id="item2" onclick="escolherMusica(2)"><img src="Artista4.png"><div><div class="mi-titulo">Tony Dalas</div><div class="mi-artista">Cantor • Magic Music</div></div><div class="mi-play">▶</div></div>
+  </div>
+</section>
+
 <section class="bastidores" id="bastidores">
   <div class="label-b">🎬 BASTIDORES</div>
   <h2>Por trás<br><span>da MAGIA</span></h2>
@@ -205,6 +254,7 @@ body { background:#000; color:#fff; overflow-x:hidden; }
     <a href="#sobre">Sobre nós</a>
     <a href="#artistas">Notícias</a>
     <a href="#servicos">Serviços</a>
+    <a href="#musicas">Músicas</a>
     <a href="#contactos">Contactos</a>
   </div>
   <div class="social">
@@ -241,7 +291,7 @@ body { background:#000; color:#fff; overflow-x:hidden; }
     <button onclick="enviarRapido('Quais são os serviços?')">🎶 Serviços</button>
     <button onclick="enviarRapido('Quero gravar uma música')">🎤 Quero gravar</button>
     <button onclick="enviarRapido('Quanto custa gravar?')">💰 Preços</button>
-    <button onclick="enviarRapido('Quero um beat')">🎹 Quero um beat</button>
+    <button onclick="enviarRapido('Quero ouvir música')">🎵 Ouvir música</button>
     <button onclick="enviarRapido('Qual é o número?')">📞 Número</button>
     <button onclick="enviarRapido('Qual é o email?')">📧 Email</button>
     <button onclick="enviarRapido('Onde estão localizados?')">📍 Localização</button>
@@ -277,6 +327,42 @@ var intervalo = setInterval(function(){
   }
   document.getElementById('bvBarra').style.width = progresso + '%';
 }, 200);
+// ===== MUSICA COM NOMES CERTOS =====
+var musicas = [
+  { titulo:'Marcelo KP', artista:'MARCELO KP • MAGIC MUSIC', arquivo:'Musica1.mp3', capa:'Artista1.png' },
+  { titulo:'Adilson-k No Beat', artista:'ADILSON-K NO BEAT • MAGIC MUSIC', arquivo:'Musica2.mp3', capa:'Artista3.png' },
+  { titulo:'Tony Dalas', artista:'TONY DALAS • MAGIC MUSIC', arquivo:'Musica3.mp3', capa:'Artista4.png' }
+];
+var indiceAtual = 0;
+var audio = document.getElementById('audioPlayer');
+var estaTocando = false;
+function carregarMusica(i){
+  indiceAtual = i;
+  audio.src = musicas[i].arquivo;
+  document.getElementById('tituloPlayer').innerText = musicas[i].titulo;
+  document.getElementById('artistaPlayer').innerText = musicas[i].artista;
+  document.getElementById('capaPlayer').src = musicas[i].capa;
+  for(var j=0;j<3;j++){ document.getElementById('item'+j).classList.remove('ativa'); }
+  document.getElementById('item'+i).classList.add('ativa');
+}
+function escolherMusica(i){ carregarMusica(i); tocar(); }
+function tocar(){ audio.play(); estaTocando=true; document.getElementById('btnPlay').innerText='⏸'; document.getElementById('capaPlayer').classList.add('tocando'); }
+function pausar(){ audio.pause(); estaTocando=false; document.getElementById('btnPlay').innerText='▶'; document.getElementById('capaPlayer').classList.remove('tocando'); }
+function tocarPausar(){ if(estaTocando){ pausar(); } else { if(!audio.src){ carregarMusica(0); } tocar(); } }
+function proxima(){ var n = indiceAtual+1; if(n>=musicas.length) n=0; carregarMusica(n); tocar(); }
+function anterior(){ var n = indiceAtual-1; if(n<0) n=musicas.length-1; carregarMusica(n); tocar(); }
+audio.addEventListener('timeupdate', function(){
+  if(audio.duration){
+    var p = (audio.currentTime/audio.duration)*100;
+    document.getElementById('barraMusica').value = p;
+    document.getElementById('tempoAtual').innerText = formatar(audio.currentTime);
+    document.getElementById('tempoTotal').innerText = formatar(audio.duration);
+  }
+});
+audio.addEventListener('ended', function(){ proxima(); });
+function mudarTempo(v){ if(audio.duration){ audio.currentTime = (v/100)*audio.duration; } }
+function formatar(s){ var m = Math.floor(s/60); var seg = Math.floor(s%60); if(seg<10) seg='0'+seg; return m+':'+seg; }
+carregarMusica(0);
 function abrir(foto,nome,cargo){
   document.getElementById('fotoModal').src=foto;
   document.getElementById('nomeModal').innerText=nome;
@@ -291,7 +377,7 @@ function abrirChat(){
     chatAbertoAntes = true;
     setTimeout(function(){
       addMsg('bot','Olá! Bem-vindo à MAGIC MUSIC RECORDZ ✨🎶');
-      setTimeout(function(){ addMsg('bot','Sou o Apoio da Gravadora. Posso responder sobre quem somos, serviços, preços, número, email, artistas e tudo! O que queres saber?'); },900);
+      setTimeout(function(){ addMsg('bot','Sou o Apoio da Gravadora. Posso responder sobre quem somos, serviços, preços, número, email, artistas, músicas e tudo! O que queres saber?'); },900);
     },300);
   }
 }
@@ -317,69 +403,50 @@ function enviarMsgTexto(t){
   setTimeout(function(){
     var b = t.toLowerCase();
     var resp = '';
-    // QUEM SOMOS
-    if(b.includes('quem sao') || b.includes('quem são') || b.includes('quem voces') || b.includes('quem vocês') || b.includes('sobre voces') || b.includes('sobre vocês') || b.includes('produtora') || b.includes('empresa') || b.includes('o que e a magic') || b.includes('o que é a magic') || b.includes('quem e magic')){
-      resp = '✨ Nós somos a MAGIC MUSIC RECORDZ! Somos uma empresa de artes e entretenimento, com produtora de gravação musical. Estamos no ramo há mais de 10 anos e já produzimos artistas conceituados em Angola e África. Mais que música. Somos MAGIA! 🔥';
+    if(b.includes('quem sao') || b.includes('quem são') || b.includes('quem voces') || b.includes('quem vocês') || b.includes('produtora') || b.includes('empresa')){
+      resp = '✨ Nós somos a MAGIC MUSIC RECORDZ! Empresa de artes e entretenimento, com produtora de gravação musical. Há mais de 10 anos, já produzimos artistas conceituados em Angola e África. Mais que música. Somos MAGIA! 🔥';
     }
-    // SERVIÇOS
-    else if(b.includes('servico') || b.includes('serviço') || b.includes('o que fazem') || b.includes('o que voces fazem') || b.includes('o que vocês fazem') || b.includes('fazem')){
-      resp = '🎶 Os nossos serviços são: 1️⃣ Captação (gravação de voz) 2️⃣ Produção, Mix e Master 3️⃣ Direção Artística 4️⃣ Expansão nas Plataformas Digitais (Spotify, YouTube, TikTok) 5️⃣ Identidade Visual 6️⃣ Spot Publicitário e Jingle. Qual queres?';
+    else if(b.includes('servico') || b.includes('serviço') || b.includes('o que fazem')){
+      resp = '🎶 Serviços: 1️⃣ Captação 2️⃣ Produção, Mix e Master 3️⃣ Direção Artística 4️⃣ Expansão nas Plataformas Digitais 5️⃣ Identidade Visual 6️⃣ Spot Publicitário e Jingle. Qual queres?';
     }
-    // GRAVAR
-    else if(b.includes('gravar') || b.includes('cantar') || b.includes('quero ser cantor') || b.includes('quero ser artista') || b.includes('musica') || b.includes('música')){
-      resp = '🎤 Perfeito! Fazemos Captação, Produção, Mix e Master aqui em Luanda. Que estilo queres gravar? Afro House, Zouk, Rap, R&B, Kuduro, Gospel? Manda mensagem no WhatsApp +244 957 923 239 para marcarmos a tua sessão!';
+    else if(b.includes('ouvir') || b.includes('tocar musica')){
+      resp = '🎵 Podes ouvir as nossas músicas aqui no site! Desce até à parte OUVE A NOSSA MÚSICA e clica no Play ▶. Temos: Marcelo KP, Adilson-k No Beat e Tony Dalas!';
     }
-    // PREÇOS
-    else if(b.includes('preco') || b.includes('preço') || b.includes('custa') || b.includes('quanto') || b.includes('valor') || b.includes('pacote') || b.includes('pagamento')){
-      resp = '💰 Os preços dependem do que queres: só gravar voz, beat + gravação, mix + master completo, ou pacote de artista. Temos preços especiais para novos talentos! Fala no WhatsApp +244 957 923 239 que enviamos a tabela de preços completa.';
+    else if(b.includes('gravar') || b.includes('cantar') || b.includes('quero ser cantor')){
+      resp = '🎤 Perfeito! Fazemos Captação, Produção, Mix e Master em Luanda. Que estilo queres gravar? Afro House, Zouk, Rap, R&B, Kuduro, Gospel? Fala no WhatsApp +244 957 923 239!';
     }
-    // BEAT
-    else if(b.includes('beat') || b.includes('instrumental') || b.includes('beatmaker')){
-      resp = '🎹 Temos beats originais! Beats de Afro House, Trap, Zouk, R&B, Kuduro e mais. Queres um beat exclusivo só para ti? Fala no WhatsApp +244 957 923 239 e ouve os nossos beats!';
+    else if(b.includes('preco') || b.includes('preço') || b.includes('custa') || b.includes('quanto') || b.includes('valor')){
+      resp = '💰 Preços dependem do que queres: só gravar voz, beat + gravação, ou pacote completo. Temos preços especiais para novos talentos! Fala no WhatsApp +244 957 923 239 que enviamos a tabela.';
     }
-    // NUMERO / TELEFONE / WHATSAPP
-    else if(b.includes('numero') || b.includes('número') || b.includes('telefone') || b.includes('contacto') || b.includes('contato') || b.includes('ligar') || b.includes('whatsapp') || b.includes('zap')){
-      resp = '📞 Os nossos números são: +244 957 923 239 (WhatsApp) e +244 941 464 143. Podes ligar ou mandar mensagem agora no WhatsApp: wa.me/244957923239 💬';
+    else if(b.includes('beat') || b.includes('instrumental')){
+      resp = '🎹 Temos beats originais! Afro House, Trap, Zouk, R&B, Kuduro. Queres um beat exclusivo? Fala no WhatsApp +244 957 923 239!';
     }
-    // EMAIL
-    else if(b.includes('email') || b.includes('e-mail') || b.includes('mail') || b.includes('correio')){
-      resp = '📧 O nosso email é: magicmusicrecordz@gmail.com. Podes mandar a tua música, demo ou proposta por lá que respondemos!';
+    else if(b.includes('numero') || b.includes('número') || b.includes('telefone') || b.includes('contacto') || b.includes('ligar') || b.includes('whatsapp') || b.includes('zap')){
+      resp = '📞 Números: +244 957 923 239 (WhatsApp) e +244 941 464 143. Podes ligar ou mandar mensagem: wa.me/244957923239 💬';
     }
-    // LOCALIZAÇÃO / ONDE
-    else if(b.includes('onde') || b.includes('local') || b.includes('morada') || b.includes('endereco') || b.includes('endereço') || b.includes('estao') || b.includes('estão') || b.includes('luanda')){
-      resp = '📍 Estamos em Luanda - Angola. Para a localização exata do estúdio, manda mensagem no WhatsApp +244 957 923 239 que enviamos a localização!';
+    else if(b.includes('email') || b.includes('e-mail') || b.includes('mail')){
+      resp = '📧 Email: magicmusicrecordz@gmail.com. Manda a tua música ou demo por lá!';
     }
-    // ARTISTAS
-    else if(b.includes('artista') || b.includes('cantor') || b.includes('marcelo') || b.includes('tony') || b.includes('wonder') || b.includes('adilson')){
-      resp = '⭐ Os nossos artistas são: Marcelo KP (Cantor), Tony Dalas (Cantor), Wonder Beat In The Track (Produtor) e Adilson-k No Beat (Produtor). Vê as fotos deles no site na parte Os Nossos Artistas! Queres ser o próximo?';
+    else if(b.includes('onde') || b.includes('local') || b.includes('luanda')){
+      resp = '📍 Estamos em Luanda - Angola. Manda mensagem no WhatsApp +244 957 923 239 que enviamos a localização!';
     }
-    // SPOT / JINGLE / PUBLICIDADE
-    else if(b.includes('spot') || b.includes('jingle') || b.includes('publicidade') || b.includes('anuncio') || b.includes('anúncio') || b.includes('radio') || b.includes('rádio') || b.includes('tv')){
-      resp = '📻 Fazemos Spot Publicitário e Jingle para rádio e TV! Se tens uma empresa e queres uma publicidade com voz profissional e música, fala no WhatsApp +244 957 923 239!';
+    else if(b.includes('artista') || b.includes('cantor') || b.includes('marcelo') || b.includes('tony') || b.includes('adilson')){
+      resp = '⭐ Artistas: Marcelo KP, Tony Dalas, Wonder Beat In The Track e Adilson-k No Beat. E para ouvir: Marcelo KP, Adilson-k No Beat e Tony Dalas na parte OUVE A NOSSA MÚSICA! Queres ser o próximo?';
     }
-    // PLATAFORMAS / SPOTIFY / YOUTUBE / TIKTOK
-    else if(b.includes('spotify') || b.includes('youtube') || b.includes('tiktok') || b.includes('plataforma') || b.includes('streaming') || b.includes('distribuicao') || b.includes('distribuição') || b.includes('instagram') || b.includes('facebook')){
-      resp = '📱 Fazemos expansão nas plataformas digitais! Colocamos a tua música no Spotify, YouTube, TikTok, Apple Music e mais. Segue-nos: Instagram @magic_music_recordz, TikTok @magic.music51, YouTube @MagicMusicRecordz!';
+    else if(b.includes('spot') || b.includes('jingle') || b.includes('publicidade') || b.includes('radio') || b.includes('rádio')){
+      resp = '📻 Fazemos Spot e Jingle para rádio e TV! Se tens empresa e queres publicidade profissional, fala no WhatsApp +244 957 923 239!';
     }
-    // HORARIO
-    else if(b.includes('horario') || b.includes('horário') || b.includes('aberto') || b.includes('fecha') || b.includes('hora')){
-      resp = '🕐 Trabalhamos todos os dias! Manda mensagem no WhatsApp +244 957 923 239 para marcarmos o melhor horário para a tua sessão no estúdio.';
+    else if(b.includes('spotify') || b.includes('youtube') || b.includes('tiktok') || b.includes('plataforma')){
+      resp = '📱 Colocamos a tua música no Spotify, YouTube, TikTok, Apple Music e mais. Segue-nos: Instagram @magic_music_recordz, TikTok @magic.music51!';
     }
-    // SAUDAÇÃO
-    else if(b.includes('ola') || b.includes('olá') || b.includes('bom dia') || b.includes('boa tarde') || b.includes('boa noite') || b.includes('oi') || b.includes('hey')){
-      resp = 'Olá! Bem-vindo à Magic Music ✨ Mais que música. Somos MAGIA! Como posso ajudar? Pergunta sobre quem somos, serviços, preços, número, email ou artistas!';
+    else if(b.includes('ola') || b.includes('olá') || b.includes('bom dia') || b.includes('boa tarde') || b.includes('oi')){
+      resp = 'Olá! Bem-vindo à Magic Music ✨ Como posso ajudar? Pergunta sobre quem somos, serviços, preços, número, email, músicas ou artistas!';
     }
-    // OBRIGADO
-    else if(b.includes('obrigado') || b.includes('obrigada') || b.includes('valeu') || b.includes('thanks')){
-      resp = 'De nada! É um prazer ✨ A Magic está contigo! Se precisares, fala no WhatsApp +244 957 923 239.';
+    else if(b.includes('obrigado') || b.includes('obrigada')){
+      resp = 'De nada! É um prazer ✨ A Magic está contigo! WhatsApp +244 957 923 239.';
     }
-    // ADEUS
-    else if(b.includes('adeus') || b.includes('tchau') || b.includes('ate logo') || b.includes('até logo')){
-      resp = 'Até já! Volta sempre à Magic Music ✨🎶 Não esquece de nos seguir no Instagram @magic_music_recordz!';
-    }
-    // AJUDA GERAL
     else {
-      resp = 'Entendi! ✨ Posso ajudar com: Quem somos, Serviços, Preços, Gravar, Beat, Número, Email, Localização, Artistas, Spot / Jingle. Escreve por exemplo: "Qual é o número?" ou "Quanto custa gravar?" ou fala no WhatsApp +244 957 923 239 que um produtor fala contigo!';
+      resp = 'Entendi! ✨ Posso ajudar com: Quem somos, Serviços, Preços, Gravar, Beat, Música para ouvir, Número, Email, Localização, Artistas. Escreve por exemplo: "Qual é o número?" ou "Quero ouvir música" ou fala no WhatsApp +244 957 923 239!';
     }
     addMsg('bot', resp);
   },900);
