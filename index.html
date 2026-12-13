@@ -452,5 +452,24 @@ function enviarMsgTexto(t){
   },900);
 }
 </script>
-</body>
+<!-- INÍCIO BOTÃO SUBSCREVER -->
+<style>
+.btn-subscrever-topo{position:fixed;top:12px;right:12px;z-index:9999;background:#FFD700;color:#000;border:none;padding:11px 16px;border-radius:25px;font-weight:bold;font-size:14px;cursor:pointer;animation:pulsar 1.8s infinite;display:flex;align-items:center;gap:5px}
+@keyframes pulsar{0%{box-shadow:0 0 0 0 rgba(255,215,0,.7);transform:scale(1)}70%{box-shadow:0 0 0 12px rgba(255,215,0,0);transform:scale(1.05)}100%{box-shadow:0 0 0 0 rgba(255,215,0,0);transform:scale(1)}}
+.sino-animado{display:inline-block;font-size:18px;animation:balancar 1.2s infinite;transform-origin:top center}
+@keyframes balancar{0%,100%{transform:rotate(0)}20%{transform:rotate(20deg)}40%{transform:rotate(-20deg)}60%{transform:rotate(12deg)}80%{transform:rotate(-8deg)}}
+#janela-sub{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:10000;justify-content:center;align-items:center;padding:15px}
+.janela-dentro{background:#fff;color:#000;width:100%;max-width:340px;padding:30px 20px;border-radius:20px;text-align:center}
+.janela-dentro input{width:100%;padding:13px;margin:15px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.btn-enviar{width:100%;background:#FFD700;color:#000;border:none;padding:14px;border-radius:10px;font-weight:bold;font-size:16px}
+#msg-ok{display:none;color:green;font-weight:bold;margin-top:12px}
+</style>
+<button class="btn-subscrever-topo" onclick="tocarSino();abrirSub()"><span class="sino-animado">🔔</span> Subscrever ao site</button>
+<div id="janela-sub"><div class="janela-dentro"><div style="font-size:50px"><span class="sino-animado">🔔</span></div><h2>Subscreve ao site</h2><p style="color:#666;font-size:14px">Recebe os novos videoclipes antes de todos!</p><form action="https://formsubmit.co/magicmusicrecordz@gmail.com" method="POST"><input type="email" name="email" placeholder="Teu email..." required><input type="hidden" name="_subject" value="Nova subscricao - Magic Music AO!"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><button class="btn-enviar" type="submit" onclick="tocarSino()">Subscrever Agora</button></form><div id="msg-ok">🎉 Parabéns pela tua subscrição! Obrigado! 🔔</div><p onclick="fecharSub()" style="margin-top:15px;color:#888;cursor:pointer">Fechar X</p></div></div>
+<script>
+function abrirSub(){document.getElementById('janela-sub').style.display='flex'}
+function fecharSub(){document.getElementById('janela-sub').style.display='none'}
+function tocarSino(){try{var ctx=new(window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator();var g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.value=1568;g.gain.setValueAtTime(0.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+1.2);o.start();o.stop(ctx.currentTime+1.2)}catch(e){}}
+</script>
+<!-- FIM BOTÃO SUBSCREVER --></body>
 </html>
