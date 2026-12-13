@@ -7,8 +7,6 @@
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
 body { background:#000; color:#fff; overflow-x:hidden; }
-
-/* ===== BOAS-VINDAS - SÓ BEM-VINDO A MAGIC MUSIC ===== */
 #boasvindas { position:fixed; top:0; left:0; width:100%; height:100%; background:#000; z-index:1000; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; transition:opacity 0.8s ease; overflow:hidden; }
 #boasvindas::before { content:""; position:absolute; inset:0; background:url('Fundo.jpg') center/cover; opacity:0.35; }
 #boasvindas::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.3), rgba(0,0,0,0.95)); }
@@ -22,7 +20,6 @@ body { background:#000; color:#fff; overflow-x:hidden; }
 .bv-carregando { margin-top:22px; width:180px; height:4px; background:#333; border-radius:20px; overflow:hidden; }
 .bv-barra { height:100%; width:0%; background:linear-gradient(90deg,#FFD700,#ff2e9a); border-radius:20px; transition:width 0.3s; }
 .bv-porcento { margin-top:10px; font-size:11px; color:#aaa; letter-spacing:3px; }
-
 .hero { position:relative; width:100%; height:92vh; overflow:hidden; background:#000; }
 .hero img.fundo { width:100%; height:100%; object-fit:cover; object-position:center center; display:block; filter:brightness(1.05); animation:fundoMexer 14s ease-in-out infinite alternate; }
 @keyframes fundoMexer { 0%{ transform:scale(1) translateX(0); } 100%{ transform:scale(1.12) translateX(-8px); } }
@@ -125,11 +122,11 @@ body { background:#000; color:#fff; overflow-x:hidden; }
 .chat-topo b { font-size:15px; }
 .chat-topo small { display:block; color:#25D366; font-size:12px; }
 .chat-topo .x { margin-left:auto; font-size:22px; cursor:pointer; }
-.chat-msgs { height:280px; overflow-y:auto; padding:12px; background:#ece5dd; display:flex; flex-direction:column; gap:8px; }
+.chat-msgs { height:300px; overflow-y:auto; padding:12px; background:#ece5dd; display:flex; flex-direction:column; gap:8px; }
 .msg { max-width:85%; padding:9px 12px; border-radius:14px; font-size:14px; line-height:1.4; }
 .msg.bot { background:#fff; align-self:flex-start; border-bottom-left-radius:4px; }
 .msg.eu { background:#dcf8c6; align-self:flex-end; border-bottom-right-radius:4px; }
-.chat-opcoes { display:flex; flex-wrap:wrap; gap:6px; padding:8px 12px; background:#fff; }
+.chat-opcoes { display:flex; flex-wrap:wrap; gap:6px; padding:8px 12px; background:#fff; max-height:90px; overflow-y:auto; }
 .chat-opcoes button { background:#eee; border:1px solid #ddd; padding:7px 10px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; }
 .chat-input { display:flex; padding:10px; gap:8px; background:#fff; border-top:1px solid #eee; }
 .chat-input input { flex:1; border:1px solid #ddd; border-radius:20px; padding:10px 12px; outline:none; font-size:14px; }
@@ -137,8 +134,6 @@ body { background:#000; color:#fff; overflow-x:hidden; }
 </style>
 </head>
 <body>
-
-<!-- BOAS-VINDAS - SÓ ISSO -->
 <div id="boasvindas">
   <div class="bv-conteudo">
     <div class="bv-bemvindo">Bem-vindo a</div>
@@ -148,7 +143,6 @@ body { background:#000; color:#fff; overflow-x:hidden; }
     <div class="bv-porcento" id="bvPorcento">A PROCESSAR... 0%</div>
   </div>
 </div>
-
 <section class="hero">
   <img class="fundo" src="Fundo.jpg" alt="Magic Music Recordz">
   <div class="logo-topo">
@@ -243,13 +237,19 @@ body { background:#000; color:#fff; overflow-x:hidden; }
   </div>
   <div class="chat-msgs" id="chatMsgs"></div>
   <div class="chat-opcoes">
+    <button onclick="enviarRapido('Quem são vocês?')">✨ Quem são vocês?</button>
+    <button onclick="enviarRapido('Quais são os serviços?')">🎶 Serviços</button>
     <button onclick="enviarRapido('Quero gravar uma música')">🎤 Quero gravar</button>
     <button onclick="enviarRapido('Quanto custa gravar?')">💰 Preços</button>
     <button onclick="enviarRapido('Quero um beat')">🎹 Quero um beat</button>
+    <button onclick="enviarRapido('Qual é o número?')">📞 Número</button>
+    <button onclick="enviarRapido('Qual é o email?')">📧 Email</button>
+    <button onclick="enviarRapido('Onde estão localizados?')">📍 Localização</button>
+    <button onclick="enviarRapido('Quais são os artistas?')">⭐ Artistas</button>
     <button onclick="enviarRapido('Quero falar no WhatsApp')">💬 WhatsApp</button>
   </div>
   <div class="chat-input">
-    <input id="chatInput" placeholder="Escreve a tua mensagem..." onkeydown="if(event.key==='Enter') enviarMsg()">
+    <input id="chatInput" placeholder="Pergunta qualquer coisa..." onkeydown="if(event.key==='Enter') enviarMsg()">
     <button onclick="enviarMsg()">➤</button>
   </div>
 </div>
@@ -261,7 +261,6 @@ body { background:#000; color:#fff; overflow-x:hidden; }
   <div class="dica">Clica em qualquer lado para fechar</div>
 </div>
 <script>
-// ===== BOAS-VINDAS - PROCESSA E ENTRA SOZINHO =====
 var progresso = 0;
 var intervalo = setInterval(function(){
   progresso += Math.floor(Math.random()*10)+6;
@@ -292,8 +291,7 @@ function abrirChat(){
     chatAbertoAntes = true;
     setTimeout(function(){
       addMsg('bot','Olá! Bem-vindo à MAGIC MUSIC RECORDZ ✨🎶');
-      setTimeout(function(){ addMsg('bot','Mais que música. Somos MAGIA. Como posso ajudar-te hoje?'); },800);
-      setTimeout(function(){ addMsg('bot','Podes escolher: 🎤 Gravar • 💰 Preços • 🎹 Beat • 💬 WhatsApp'); },1600);
+      setTimeout(function(){ addMsg('bot','Sou o Apoio da Gravadora. Posso responder sobre quem somos, serviços, preços, número, email, artistas e tudo! O que queres saber?'); },900);
     },300);
   }
 }
@@ -317,24 +315,71 @@ function enviarMsg(){
 function enviarMsgTexto(t){
   addMsg('eu', t);
   setTimeout(function(){
-    var baixo = t.toLowerCase();
+    var b = t.toLowerCase();
     var resp = '';
-    if(baixo.includes('preço') || baixo.includes('preco') || baixo.includes('custa') || baixo.includes('quanto')){
-      resp = '💰 Para preços e pacotes, fala connosco no WhatsApp +244 957 923 239. Temos preços especiais para novos talentos!';
-    } else if(baixo.includes('gravar') || baixo.includes('música') || baixo.includes('musica') || baixo.includes('cantar')){
-      resp = '🎤 Perfeito! Fazemos Captação, Produção, Mix e Master em Luanda. Que estilo queres gravar? Afro House, Zouk, Rap, R&B?';
-    } else if(baixo.includes('beat') || baixo.includes('instrumental')){
-      resp = '🎹 Temos beats originais! Queres um beat exclusivo só para ti?';
-    } else if(baixo.includes('whatsapp') || baixo.includes('falar')){
-      resp = '💬 Fala agora no WhatsApp: wa.me/244957923239 - Respondemos rápido! 🔥';
-    } else if(baixo.includes('olá') || baixo.includes('ola') || baixo.includes('bom dia') || baixo.includes('boa tarde')){
-      resp = 'Olá! Bem-vindo à Magic Music ✨ Como posso ajudar-te? Queres gravar, saber preços ou ouvir beats?';
-    } else if(baixo.includes('onde') || baixo.includes('local')){
-      resp = '📍 Estamos em Luanda - Angola. Manda mensagem no WhatsApp +244 957 923 239 que enviamos a localização!';
-    } else if(baixo.includes('obrigado') || baixo.includes('obrigada')){
-      resp = 'De nada! É um prazer ✨ A Magic está contigo!';
-    } else {
-      resp = 'Obrigado pela mensagem! ✨ Um produtor vai falar contigo. Queres gravar, saber preços ou falar no WhatsApp?';
+    // QUEM SOMOS
+    if(b.includes('quem sao') || b.includes('quem são') || b.includes('quem voces') || b.includes('quem vocês') || b.includes('sobre voces') || b.includes('sobre vocês') || b.includes('produtora') || b.includes('empresa') || b.includes('o que e a magic') || b.includes('o que é a magic') || b.includes('quem e magic')){
+      resp = '✨ Nós somos a MAGIC MUSIC RECORDZ! Somos uma empresa de artes e entretenimento, com produtora de gravação musical. Estamos no ramo há mais de 10 anos e já produzimos artistas conceituados em Angola e África. Mais que música. Somos MAGIA! 🔥';
+    }
+    // SERVIÇOS
+    else if(b.includes('servico') || b.includes('serviço') || b.includes('o que fazem') || b.includes('o que voces fazem') || b.includes('o que vocês fazem') || b.includes('fazem')){
+      resp = '🎶 Os nossos serviços são: 1️⃣ Captação (gravação de voz) 2️⃣ Produção, Mix e Master 3️⃣ Direção Artística 4️⃣ Expansão nas Plataformas Digitais (Spotify, YouTube, TikTok) 5️⃣ Identidade Visual 6️⃣ Spot Publicitário e Jingle. Qual queres?';
+    }
+    // GRAVAR
+    else if(b.includes('gravar') || b.includes('cantar') || b.includes('quero ser cantor') || b.includes('quero ser artista') || b.includes('musica') || b.includes('música')){
+      resp = '🎤 Perfeito! Fazemos Captação, Produção, Mix e Master aqui em Luanda. Que estilo queres gravar? Afro House, Zouk, Rap, R&B, Kuduro, Gospel? Manda mensagem no WhatsApp +244 957 923 239 para marcarmos a tua sessão!';
+    }
+    // PREÇOS
+    else if(b.includes('preco') || b.includes('preço') || b.includes('custa') || b.includes('quanto') || b.includes('valor') || b.includes('pacote') || b.includes('pagamento')){
+      resp = '💰 Os preços dependem do que queres: só gravar voz, beat + gravação, mix + master completo, ou pacote de artista. Temos preços especiais para novos talentos! Fala no WhatsApp +244 957 923 239 que enviamos a tabela de preços completa.';
+    }
+    // BEAT
+    else if(b.includes('beat') || b.includes('instrumental') || b.includes('beatmaker')){
+      resp = '🎹 Temos beats originais! Beats de Afro House, Trap, Zouk, R&B, Kuduro e mais. Queres um beat exclusivo só para ti? Fala no WhatsApp +244 957 923 239 e ouve os nossos beats!';
+    }
+    // NUMERO / TELEFONE / WHATSAPP
+    else if(b.includes('numero') || b.includes('número') || b.includes('telefone') || b.includes('contacto') || b.includes('contato') || b.includes('ligar') || b.includes('whatsapp') || b.includes('zap')){
+      resp = '📞 Os nossos números são: +244 957 923 239 (WhatsApp) e +244 941 464 143. Podes ligar ou mandar mensagem agora no WhatsApp: wa.me/244957923239 💬';
+    }
+    // EMAIL
+    else if(b.includes('email') || b.includes('e-mail') || b.includes('mail') || b.includes('correio')){
+      resp = '📧 O nosso email é: magicmusicrecordz@gmail.com. Podes mandar a tua música, demo ou proposta por lá que respondemos!';
+    }
+    // LOCALIZAÇÃO / ONDE
+    else if(b.includes('onde') || b.includes('local') || b.includes('morada') || b.includes('endereco') || b.includes('endereço') || b.includes('estao') || b.includes('estão') || b.includes('luanda')){
+      resp = '📍 Estamos em Luanda - Angola. Para a localização exata do estúdio, manda mensagem no WhatsApp +244 957 923 239 que enviamos a localização!';
+    }
+    // ARTISTAS
+    else if(b.includes('artista') || b.includes('cantor') || b.includes('marcelo') || b.includes('tony') || b.includes('wonder') || b.includes('adilson')){
+      resp = '⭐ Os nossos artistas são: Marcelo KP (Cantor), Tony Dalas (Cantor), Wonder Beat In The Track (Produtor) e Adilson-k No Beat (Produtor). Vê as fotos deles no site na parte Os Nossos Artistas! Queres ser o próximo?';
+    }
+    // SPOT / JINGLE / PUBLICIDADE
+    else if(b.includes('spot') || b.includes('jingle') || b.includes('publicidade') || b.includes('anuncio') || b.includes('anúncio') || b.includes('radio') || b.includes('rádio') || b.includes('tv')){
+      resp = '📻 Fazemos Spot Publicitário e Jingle para rádio e TV! Se tens uma empresa e queres uma publicidade com voz profissional e música, fala no WhatsApp +244 957 923 239!';
+    }
+    // PLATAFORMAS / SPOTIFY / YOUTUBE / TIKTOK
+    else if(b.includes('spotify') || b.includes('youtube') || b.includes('tiktok') || b.includes('plataforma') || b.includes('streaming') || b.includes('distribuicao') || b.includes('distribuição') || b.includes('instagram') || b.includes('facebook')){
+      resp = '📱 Fazemos expansão nas plataformas digitais! Colocamos a tua música no Spotify, YouTube, TikTok, Apple Music e mais. Segue-nos: Instagram @magic_music_recordz, TikTok @magic.music51, YouTube @MagicMusicRecordz!';
+    }
+    // HORARIO
+    else if(b.includes('horario') || b.includes('horário') || b.includes('aberto') || b.includes('fecha') || b.includes('hora')){
+      resp = '🕐 Trabalhamos todos os dias! Manda mensagem no WhatsApp +244 957 923 239 para marcarmos o melhor horário para a tua sessão no estúdio.';
+    }
+    // SAUDAÇÃO
+    else if(b.includes('ola') || b.includes('olá') || b.includes('bom dia') || b.includes('boa tarde') || b.includes('boa noite') || b.includes('oi') || b.includes('hey')){
+      resp = 'Olá! Bem-vindo à Magic Music ✨ Mais que música. Somos MAGIA! Como posso ajudar? Pergunta sobre quem somos, serviços, preços, número, email ou artistas!';
+    }
+    // OBRIGADO
+    else if(b.includes('obrigado') || b.includes('obrigada') || b.includes('valeu') || b.includes('thanks')){
+      resp = 'De nada! É um prazer ✨ A Magic está contigo! Se precisares, fala no WhatsApp +244 957 923 239.';
+    }
+    // ADEUS
+    else if(b.includes('adeus') || b.includes('tchau') || b.includes('ate logo') || b.includes('até logo')){
+      resp = 'Até já! Volta sempre à Magic Music ✨🎶 Não esquece de nos seguir no Instagram @magic_music_recordz!';
+    }
+    // AJUDA GERAL
+    else {
+      resp = 'Entendi! ✨ Posso ajudar com: Quem somos, Serviços, Preços, Gravar, Beat, Número, Email, Localização, Artistas, Spot / Jingle. Escreve por exemplo: "Qual é o número?" ou "Quanto custa gravar?" ou fala no WhatsApp +244 957 923 239 que um produtor fala contigo!';
     }
     addMsg('bot', resp);
   },900);
