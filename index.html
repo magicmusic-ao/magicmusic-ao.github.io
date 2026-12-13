@@ -82,7 +82,7 @@ body { background:#000; color:#fff; overflow-x:hidden; }
 .player-capa { width:110px; height:110px; border-radius:18px; object-fit:cover; margin:0 auto; border:2px solid #ff2e9a; display:block; }
 .player-capa.tocando { animation:girar 6s linear infinite; border-radius:50%; }
 @keyframes girar { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
-.player-titulo { margin-top:14px; font-size:20px; font-weight:900; }
+.player-titulo { margin-top:14px; font-size:20px; font-weight:900; line-height:1.2; }
 .player-artista { font-size:13px; color:#FFD700; letter-spacing:2px; margin-top:4px; }
 .player-controles { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:16px; }
 .btn-player { width:52px; height:52px; border-radius:50%; border:none; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
@@ -94,7 +94,7 @@ body { background:#000; color:#fff; overflow-x:hidden; }
 .musica-item { display:flex; align-items:center; gap:12px; background:#111; border:1px solid #222; border-radius:14px; padding:12px; cursor:pointer; text-align:left; }
 .musica-item.ativa { border-color:#FFD700; background:#1a1500; }
 .musica-item img { width:48px; height:48px; border-radius:10px; object-fit:cover; }
-.musica-item .mi-titulo { font-size:15px; font-weight:900; }
+.musica-item .mi-titulo { font-size:15px; font-weight:900; line-height:1.2; }
 .musica-item .mi-artista { font-size:12px; color:#aaa; }
 .musica-item .mi-play { margin-left:auto; font-size:18px; }
 .bastidores { background:#0a0a0a; padding:34px 20px 30px; }
@@ -217,7 +217,7 @@ body { background:#000; color:#fff; overflow-x:hidden; }
   <p>Clica no play e ouve as músicas da Magic Music. Se gostares, fala connosco para gravares a tua! 🔊</p>
   <div class="player-box">
     <img class="player-capa" id="capaPlayer" src="Artista1.png" alt="Capa">
-    <div class="player-titulo" id="tituloPlayer">Marcelo KP</div>
+    <div class="player-titulo" id="tituloPlayer">Marcelo KP - Se Juntaram</div>
     <div class="player-artista" id="artistaPlayer">MARCELO KP • MAGIC MUSIC</div>
     <div class="player-controles">
       <button class="btn-player pequeno" onclick="anterior()">⏮</button>
@@ -228,9 +228,9 @@ body { background:#000; color:#fff; overflow-x:hidden; }
     <audio id="audioPlayer" preload="metadata"></audio>
   </div>
   <div class="lista-musicas">
-    <div class="musica-item ativa" id="item0" onclick="escolherMusica(0)"><img src="Artista1.png"><div><div class="mi-titulo">Marcelo KP</div><div class="mi-artista">Cantor • Magic Music</div></div><div class="mi-play">▶</div></div>
-    <div class="musica-item" id="item1" onclick="escolherMusica(1)"><img src="Artista3.png"><div><div class="mi-titulo">Adilson-k No Beat</div><div class="mi-artista">Produtor • Magic Music</div></div><div class="mi-play">▶</div></div>
-    <div class="musica-item" id="item2" onclick="escolherMusica(2)"><img src="Artista4.png"><div><div class="mi-titulo">Tony Dalas</div><div class="mi-artista">Cantor • Magic Music</div></div><div class="mi-play">▶</div></div>
+    <div class="musica-item ativa" id="item0" onclick="escolherMusica(0)"><img src="Artista1.png"><div><div class="mi-titulo">Marcelo KP - Se Juntaram</div><div class="mi-artista">Cantor • Magic Music</div></div><div class="mi-play">▶</div></div>
+    <div class="musica-item" id="item1" onclick="escolherMusica(1)"><img src="Artista3.png"><div><div class="mi-titulo">Adilson-k No Beat - Parede</div><div class="mi-artista">Produtor • Magic Music</div></div><div class="mi-play">▶</div></div>
+    <div class="musica-item" id="item2" onclick="escolherMusica(2)"><img src="Artista4.png"><div><div class="mi-titulo">Tony Dalas - Amor Dela</div><div class="mi-artista">Cantor • Magic Music</div></div><div class="mi-play">▶</div></div>
   </div>
 </section>
 
@@ -327,11 +327,11 @@ var intervalo = setInterval(function(){
   }
   document.getElementById('bvBarra').style.width = progresso + '%';
 }, 200);
-// ===== MUSICA COM NOMES CERTOS =====
+// ===== MUSICA COM NOMES E TITULOS CERTOS =====
 var musicas = [
-  { titulo:'Marcelo KP', artista:'MARCELO KP • MAGIC MUSIC', arquivo:'Musica1.mp3', capa:'Artista1.png' },
-  { titulo:'Adilson-k No Beat', artista:'ADILSON-K NO BEAT • MAGIC MUSIC', arquivo:'Musica2.mp3', capa:'Artista3.png' },
-  { titulo:'Tony Dalas', artista:'TONY DALAS • MAGIC MUSIC', arquivo:'Musica3.mp3', capa:'Artista4.png' }
+  { titulo:'Marcelo KP - Se Juntaram', artista:'MARCELO KP • MAGIC MUSIC', arquivo:'Musica1.mp3', capa:'Artista1.png' },
+  { titulo:'Adilson-k No Beat - Parede', artista:'ADILSON-K NO BEAT • MAGIC MUSIC', arquivo:'Musica2.mp3', capa:'Artista3.png' },
+  { titulo:'Tony Dalas - Amor Dela', artista:'TONY DALAS • MAGIC MUSIC', arquivo:'Musica3.mp3', capa:'Artista4.png' }
 ];
 var indiceAtual = 0;
 var audio = document.getElementById('audioPlayer');
@@ -409,8 +409,8 @@ function enviarMsgTexto(t){
     else if(b.includes('servico') || b.includes('serviço') || b.includes('o que fazem')){
       resp = '🎶 Serviços: 1️⃣ Captação 2️⃣ Produção, Mix e Master 3️⃣ Direção Artística 4️⃣ Expansão nas Plataformas Digitais 5️⃣ Identidade Visual 6️⃣ Spot Publicitário e Jingle. Qual queres?';
     }
-    else if(b.includes('ouvir') || b.includes('tocar musica')){
-      resp = '🎵 Podes ouvir as nossas músicas aqui no site! Desce até à parte OUVE A NOSSA MÚSICA e clica no Play ▶. Temos: Marcelo KP, Adilson-k No Beat e Tony Dalas!';
+    else if(b.includes('ouvir') || b.includes('tocar musica') || b.includes('se juntaram') || b.includes('parede') || b.includes('amor dela')){
+      resp = '🎵 Podes ouvir aqui no site! Temos: Marcelo KP - Se Juntaram, Adilson-k No Beat - Parede, Tony Dalas - Amor Dela. Desce até OUVE A NOSSA MÚSICA e clica no Play ▶';
     }
     else if(b.includes('gravar') || b.includes('cantar') || b.includes('quero ser cantor')){
       resp = '🎤 Perfeito! Fazemos Captação, Produção, Mix e Master em Luanda. Que estilo queres gravar? Afro House, Zouk, Rap, R&B, Kuduro, Gospel? Fala no WhatsApp +244 957 923 239!';
@@ -431,7 +431,7 @@ function enviarMsgTexto(t){
       resp = '📍 Estamos em Luanda - Angola. Manda mensagem no WhatsApp +244 957 923 239 que enviamos a localização!';
     }
     else if(b.includes('artista') || b.includes('cantor') || b.includes('marcelo') || b.includes('tony') || b.includes('adilson')){
-      resp = '⭐ Artistas: Marcelo KP, Tony Dalas, Wonder Beat In The Track e Adilson-k No Beat. E para ouvir: Marcelo KP, Adilson-k No Beat e Tony Dalas na parte OUVE A NOSSA MÚSICA! Queres ser o próximo?';
+      resp = '⭐ Artistas: Marcelo KP - Se Juntaram, Adilson-k No Beat - Parede, Tony Dalas - Amor Dela, Wonder Beat In The Track. Ouve as músicas na parte OUVE A NOSSA MÚSICA! Queres ser o próximo?';
     }
     else if(b.includes('spot') || b.includes('jingle') || b.includes('publicidade') || b.includes('radio') || b.includes('rádio')){
       resp = '📻 Fazemos Spot e Jingle para rádio e TV! Se tens empresa e queres publicidade profissional, fala no WhatsApp +244 957 923 239!';
